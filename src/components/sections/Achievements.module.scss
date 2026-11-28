@@ -1,0 +1,201 @@
+@use '../../styles/abstracts/variables' as *;
+@use '../../styles/abstracts/breakpoints' as *;
+@use '../../styles/abstracts/mixins' as *;
+
+.achievementsSection {
+  @include section-padding;
+  position: relative;
+  background-color: $color-bg-primary;
+  border-top: 1px solid $color-border-subtle;
+}
+
+.achievementsContainer {
+  @include container;
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: clamp(2.5rem, 4vw, 4rem);
+}
+
+.sectionMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+}
+
+.sectionNumber {
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  color: $color-text-secondary;
+}
+
+.techLabel {
+  @include technical-label;
+}
+
+.sectionTitle {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: $color-text-primary;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.sectionSubtitle {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: $color-text-muted;
+  max-width: 720px;
+}
+
+.certGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.certCard {
+  @include noir-card;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.githubAccomplishCard {
+  border-left: 2px solid $color-text-secondary;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 0.75rem;
+}
+
+.issuerRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.shieldIcon {
+  color: $color-text-secondary;
+}
+
+.issuerName {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: $color-text-dim;
+  text-transform: uppercase;
+}
+
+.certDate {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  color: $color-text-secondary;
+}
+
+.certTitle {
+  font-family: $font-heading;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: $color-text-primary;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  margin-bottom: 0.875rem;
+}
+
+.credentialIdRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.idLabel {
+  font-family: $font-mono;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: $color-text-dim;
+}
+
+.idValue {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: $color-text-secondary;
+  font-weight: 500;
+}
+
+.skillsVerified {
+  margin-bottom: 1.5rem;
+}
+
+.skillsLabel {
+  display: block;
+  font-family: $font-mono;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: $color-text-dim;
+  margin-bottom: 0.5rem;
+}
+
+.skillsPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.sBadge {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: $color-text-secondary;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid $color-border-default;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+}
+
+.accomplishDesc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: $color-text-muted;
+  margin-bottom: 1.5rem;
+}
+
+.cardFooter {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.docLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: $color-text-secondary;
+  transition: color $duration-fast ease;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+}

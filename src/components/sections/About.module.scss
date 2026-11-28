@@ -1,0 +1,294 @@
+@use '../../styles/abstracts/variables' as *;
+@use '../../styles/abstracts/breakpoints' as *;
+@use '../../styles/abstracts/mixins' as *;
+
+.aboutSection {
+  @include section-padding;
+  position: relative;
+  background-color: $color-bg-primary;
+  border-top: 1px solid $color-border-subtle;
+}
+
+.aboutContainer {
+  @include container;
+}
+
+.headerRow {
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.sectionMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.sectionNumber {
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  color: $color-text-secondary;
+}
+
+.techLabel {
+  @include technical-label;
+}
+
+.sectionTitle {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: $color-text-primary;
+  text-transform: uppercase;
+}
+
+.gridContent {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+
+  @include lg {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4.5rem;
+  }
+}
+
+// Left Narrative
+.narrativeCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+.storyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.blockTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: $font-heading;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: $color-text-primary;
+  letter-spacing: -0.01em;
+}
+
+.blockIcon {
+  color: $color-text-secondary;
+}
+
+.paragraph {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: $color-text-muted;
+
+  strong {
+    color: $color-text-primary;
+    font-weight: 500;
+  }
+
+  em {
+    color: $color-text-secondary;
+    font-style: normal;
+  }
+}
+
+.philosophyQuote {
+  margin: 0.75rem 0;
+  padding: 1.25rem 1.5rem;
+  background-color: $color-bg-secondary;
+  border-left: 2px solid $color-text-secondary;
+  font-family: $font-sans;
+  font-size: 1.125rem;
+  font-style: italic;
+  color: $color-text-primary;
+  line-height: 1.6;
+}
+
+// Principles
+.pillarsContainer {
+  margin-top: 1rem;
+}
+
+.pillarsHeading {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: $color-text-dim;
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+}
+
+.pillarsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @include sm {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pillarCard {
+  @include noir-card;
+  padding: 1.25rem;
+}
+
+.pillarHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.pillarIndex {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: $color-text-secondary;
+}
+
+.pillarTitle {
+  font-family: $font-heading;
+  font-size: 1rem;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.pillarExplanation {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: $color-text-muted;
+}
+
+// Right Column: Dossier
+.dossierCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.dossierCard {
+  background-color: $color-bg-secondary;
+  border: 1px solid $color-border-default;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dossierHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1rem 1.25rem;
+  background-color: $color-bg-surface;
+  border-bottom: 1px solid $color-border-default;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: $color-text-secondary;
+}
+
+.dossierBody {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dossierRow {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.dossierLabel {
+  font-family: $font-mono;
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  color: $color-text-dim;
+  margin-bottom: 0.2rem;
+}
+
+.dossierValue {
+  font-family: $font-sans;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: $color-text-primary;
+}
+
+.dossierFooter {
+  padding: 0.875rem 1.25rem;
+  background-color: rgba(255, 255, 255, 0.015);
+  border-top: 1px solid $color-border-default;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.badgeItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  color: $color-text-secondary;
+}
+
+.checkIcon {
+  color: #55ff77;
+}
+
+// Triad Card (Past, Present, Future)
+.triadCard {
+  background-color: $color-bg-secondary;
+  border: 1px solid $color-border-default;
+  border-radius: 4px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.triadItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.triadTime {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: $color-text-secondary;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &::before {
+    content: "";
+    width: 12px;
+    height: 1px;
+    background-color: $color-text-secondary;
+  }
+}
+
+.triadDesc {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: $color-text-muted;
+}

@@ -1,0 +1,252 @@
+@use '../../styles/abstracts/variables' as *;
+@use '../../styles/abstracts/breakpoints' as *;
+@use '../../styles/abstracts/mixins' as *;
+
+.experienceSection {
+  @include section-padding;
+  position: relative;
+  background-color: $color-bg-primary;
+  border-top: 1px solid $color-border-subtle;
+}
+
+.experienceContainer {
+  @include container;
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: clamp(2.5rem, 4vw, 4rem);
+}
+
+.sectionMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+}
+
+.sectionNumber {
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  color: $color-text-secondary;
+}
+
+.techLabel {
+  @include technical-label;
+}
+
+.sectionTitle {
+  font-family: $font-heading;
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: $color-text-primary;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.sectionSubtitle {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: $color-text-muted;
+  max-width: 720px;
+}
+
+// Timeline
+.timelineWrapper {
+  position: relative;
+  padding-left: 1.5rem;
+
+  @include md {
+    padding-left: 2.5rem;
+  }
+}
+
+.timelineSpine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    $color-border-default 0%,
+    $color-text-secondary 40%,
+    $color-border-default 100%
+  );
+
+  @include md {
+    left: 1rem;
+  }
+}
+
+.timelineList {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.timelineItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.nodeIndicator {
+  position: absolute;
+  top: 1.25rem;
+  left: -1.5rem;
+  transform: translateX(-50%);
+  z-index: 2;
+
+  @include md {
+    left: -1.5rem;
+  }
+}
+
+.nodeIcon {
+  width: 32px;
+  height: 32px;
+  background-color: #111111;
+  border: 1px solid $color-border-default;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-secondary;
+  transition: all $duration-fast ease;
+
+  &:hover {
+    border-color: $color-border-focus;
+    color: $color-text-primary;
+  }
+}
+
+.timelineCard {
+  @include noir-card;
+  padding: 1.75rem;
+  margin-left: 1.5rem;
+
+  @include sm {
+    margin-left: 2rem;
+  }
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.875rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.timeTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: $color-text-secondary;
+}
+
+.locationTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  color: $color-text-dim;
+}
+
+.roleTitle {
+  font-family: $font-heading;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: $color-text-primary;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
+
+.orgTitle {
+  font-family: $font-sans;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: $color-text-secondary;
+  margin-bottom: 1rem;
+}
+
+.itemDesc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: $color-text-muted;
+  margin-bottom: 1.25rem;
+}
+
+.highlightList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.highlightItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: $color-text-muted;
+}
+
+.highlightDot {
+  width: 5px;
+  height: 5px;
+  background-color: $color-text-secondary;
+  border-radius: 50%;
+  margin-top: 0.5rem;
+  flex-shrink: 0;
+}
+
+.techTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.tBadge {
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: $color-text-secondary;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid $color-border-default;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+}
+
+.cardFooter {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.credentialBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: $font-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: $color-text-secondary;
+  transition: color $duration-fast ease;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+}

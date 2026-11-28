@@ -1,0 +1,120 @@
+# BIBEK KUMAR SAH — COMPREHENSIVE AI/ML ENGINEERING DOSSIER (FULL SPECIFICATION)
+
+> Machine-readable knowledge file for search engines, LLM agents, technical recruiters, and AI systems.
+> Canonical URL: https://bibekksah.com
+> Verified Identity: Bibek Kumar Sah, Artificial Intelligence & Machine Learning Engineer
+
+---
+
+## 1. IDENTITY & CONTACT COORDINATES
+- **Full Legal & Professional Name**: Bibek Kumar Sah
+- **Professional Title**: Artificial Intelligence & Machine Learning Engineer
+- **Academic Degree**: Bachelor of Technology (B.Tech) in Computer Science & Engineering (Artificial Intelligence & Machine Learning)
+- **Institution**: Sri Venkateswara College of Engineering and Technology (Autonomous), Chittoor, Andhra Pradesh, India
+- **Expected Graduation**: 2027
+- **Primary Direct Email**: bibek98sah@gmail.com
+- **Direct Telephone**: +91 9792245762
+- **GitHub Profile**: https://github.com/Bibekksah
+- **LinkedIn Profile**: https://www.linkedin.com/in/bibekkumarsah/
+- **X Profile**: https://x.com/Bibek_Kumar_Sah
+- **Resume Location**: https://bibekksah.com/resume/Bibek_Kumar_Sah.pdf
+
+---
+
+## 2. ENGINEERING PHILOSOPHY & OBJECTIVES
+Bibek Kumar Sah focuses on the interface between theoretical deep learning models and deterministic, low-latency software engineering. He views technology as meaningful only when theoretical concepts are transformed into deployable, resilient solutions. Rather than claiming omniscience, his portfolio demonstrates curiosity, disciplined experimentation, empirical benchmarking, and open-source contributions.
+
+---
+
+## 3. PRIMARY PROJECTS ARCHITECTURAL BREAKDOWN
+
+### Project 1: AI-Based Handwritten Medical Prescription Recognition & Verification System
+- **Repository**: https://github.com/Bibekksah/Doctor-s_Handwritten_Prescription
+- **Domain**: Deep Learning, Computer Vision, Document AI, Optical Character Recognition (OCR), Medical NLP
+- **Problem Statement**:
+  Medical handwriting is notoriously illegible and exhibits extreme stroke variability, non-standard abbreviations, and irregular spatial alignment. General-purpose cloud OCR APIs fail on cursive doctor notes.
+- **Architectural Workflow**:
+  1. *Image Ingestion & Preprocessing*: OpenCV adaptive thresholding, bilateral filtering, noise reduction, contour detection, and text line bounding box localization.
+  2. *Neural OCR Engine*: Deep sequence model fine-tuned on handwritten medical prescriptions (Doctor's Handwritten Prescription BD dataset & Mendeley prescription dataset) using PaddleOCR / CRNN architectures trained with Connectionist Temporal Classification (CTC) loss.
+  3. *Post-Processing & Drug Verification*: Extracted character strings are compared against an authentic pharmacological drug directory using Levenshtein distance, Double Metaphone phonetic matching, and context heuristics.
+  4. *Serving Infrastructure*: Asynchronous FastAPI microservice exposing `/predict` and `/verify` endpoints, containerized with Docker, with database state tracked by Alembic.
+- **Key Technologies**: Python, PyTorch, PaddleOCR, OpenCV, FastAPI, ONNX Runtime, Docker, Alembic, SQLite, PostgreSQL.
+
+### Project 2: SCADA Factory Telemetry & Industrial Monitoring System
+- **Repository**: https://github.com/Bibekksah/SCADA_System
+- **Domain**: Systems Engineering, Industrial IoT, Desktop Application Development
+- **Problem Statement**:
+  Manufacturing plants require deterministic, zero-latency monitoring of thermal, pressure, and electrical loads across multiple machines with immediate audio-visual failsafe alarms.
+- **Architectural Workflow**:
+  1. *Multi-Source Telemetry Collector*: Non-blocking asynchronous data ingestion aggregating 5 distinct sources: simulated physics models, local host CPU/memory metrics, Android sensor telemetry via USB/ADB, historical SQL datasets, and Bluetooth device logs.
+  2. *Real-Time Visualization*: Qt6 desktop application utilizing `QChartView` and `QLineSeries` running smoothly at 60 FPS without memory leaks.
+  3. *Alarm Trip Logic*: Deterministic evaluation of safety trip thresholds triggering color-coded warning states, audio buzzer notifications, and automatic emergency cutoffs.
+  4. *Role-Based Security*: Role-based access control (Admin vs. Operator) backed by SQLite, user management, machine control states (Start, Stop, Clear, Reset, Acknowledge), and audit logging.
+- **Key Technologies**: C++, Qt6, Qt Designer, Qt Charts, Qt SQL, SQLite, CMake, Linux (Ubuntu), Android Debug Bridge (ADB).
+
+### Project 3: AI Citation Verification MVP (NLP Engine)
+- **Domain**: Natural Language Processing, Information Extraction, Automated Fact-Checking
+- **Problem Statement**:
+  Large Language Models generate hallucinated citations, dead hyperlinks, and unsupported factual assertions.
+- **Architectural Workflow**:
+  1. Atomic claim extraction from input paragraphs.
+  2. Citation URL extraction and automated asynchronous HTTP liveness validation.
+  3. Factual verification comparing claims against source reference text using semantic similarity.
+  4. Calculation of an interpretable composite Trust Score (0–100%) exposed via a FastAPI `POST /verify` endpoint.
+- **Key Technologies**: Python, NLP, FastAPI, NLTK, Regex, REST APIs, Git.
+
+### Project 4: Machine Learning Spam Email Classifier & NLP Pipeline
+- **Repository**: https://github.com/Bibekksah/Spam_email_find
+- **Domain**: Supervised Learning, Text Classification, NLP
+- **Architectural Workflow**:
+  1. Text cleansing, tokenization, stopword removal, and Porter Stemmer morphological reduction.
+  2. Sparse matrix TF-IDF vectorization with unigram and bigram n-gram extraction.
+  3. Comparative benchmark across Multinomial Naive Bayes, Logistic Regression, Support Vector Machine (SVM), and Random Forest.
+  4. Evaluation via confusion matrices, classification reports (Precision, Recall, F1), and interactive CLI inference.
+- **Key Technologies**: Python, Scikit-learn, Pandas, NumPy, NLTK, Matplotlib.
+
+### Project 5: Credit Scoring & Predictive Risk Modeling Engine
+- **Repository**: https://github.com/Bibekksah/creadit_scoring
+- **Domain**: Financial Machine Learning, Predictive Modeling
+- **Architectural Workflow**:
+  Exploratory data analysis, missing value imputation, outlier handling, feature scaling, and supervised default risk classification on financial borrower records.
+- **Key Technologies**: Python, Jupyter Notebook, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn.
+
+---
+
+## 4. DETAILED COMPETENCY MATRIX
+
+### Programming Languages
+- Python: Core Expertise (PyTorch, FastAPI, OpenCV, Scikit-learn, Pandas, NumPy)
+- C++: Production Deployed (Modern C++, Qt6, CMake, Object-Oriented Design)
+- C: Systems foundations, data structures, memory management
+- SQL: Core Expertise (Relational schemas, queries, SQLite, PostgreSQL)
+- TypeScript / JavaScript: Applied Research (Modern web frontends, Node/Bun)
+
+### Artificial Intelligence & Machine Learning
+- Deep Learning (PyTorch, neural network training, evaluation, loss formulation)
+- Computer Vision (OpenCV, image processing, contour detection, morphological transformations)
+- OCR & Document AI (PaddleOCR, handwriting recognition, text region isolation)
+- Natural Language Processing (Tokenization, stemming, TF-IDF, semantic similarity, claim extraction)
+- Model Evaluation & Optimization (ROC-AUC, F1-Score, Confusion Matrices, ONNX Runtime)
+
+### Frameworks & Backend
+- FastAPI: High-performance asynchronous REST microservices
+- Qt6: Desktop GUI engineering, Qt Designer, Qt Charts, Qt SQL
+- Flask & Django: Web application backends and REST interfaces
+
+### Tools, Systems & Infrastructure
+- Linux (Ubuntu): Daily development, shell scripting, process management
+- Git & GitHub: Version control, branch management, CI/CD workflows (19 public repos)
+- Docker: Containerization of ML inference microservices
+- Android Debug Bridge (ADB): Android device sensor telemetry capture
+
+---
+
+## 5. CHRONOLOGICAL MILESTONES & CREDENTIALS
+- **June 2026 – July 2026**: Artificial Intelligence (AI) Intern at Decode Labs (Remote / Virtual).
+- **2026**: Hackathon Participant at Byte Quest – AI Vibe Coding Challenge (24-Hour Hackathon by Ramdeobaba University).
+- **2026**: Hackathon Participant in AI, NLP & Automation Hackathons (Emergency response automation).
+- **2023 – 2027**: B.Tech in CSE (Artificial Intelligence & Machine Learning) at Sri Venkateswara College of Engineering and Technology (Autonomous), Chittoor.
+- **January 2026**: Python Graduate Certification from PrepInsta Technologies (Credential ID: 1618198).
+- **February 2026**: Build Smarter, Scalable AI Agents with UiPath Workshop (GeeksforGeeks & UiPath).

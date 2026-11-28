@@ -1,0 +1,54 @@
+// ==============================================================================
+// MONOCHROME NOIR — DESIGN SYSTEM TOKENS
+// ==============================================================================
+
+// --- Primary Color Palette ---
+$color-bg-primary: #080808;      // Obsidian Black (Main background)
+$color-bg-secondary: #111111;    // Deep Charcoal (Secondary surfaces)
+$color-bg-surface: #161616;      // Charcoal surface
+$color-bg-elevated: #1e1e1e;     // Elevated card background
+$color-bg-hover: #222222;        // Hover surface state
+$color-bg-overlay: rgba(8, 8, 8, 0.88); // Modal & dropdown backdrop
+
+// --- Typography Colors ---
+$color-text-primary: #F5F5F5;    // Ice White (Primary Headings)
+$color-text-secondary: #C5C2BB;  // Warm Silver (Accents & Highlights)
+$color-text-muted: #8A8F98;      // Slate Grey (Body paragraphs & labels)
+$color-text-dim: #54575E;        // Deep Slate (Tertiary labels, timestamps)
+
+// --- Borders & Dividers ---
+$color-border-subtle: #1f1f1f;   // Very subtle surface separation
+$color-border-default: #292929;  // Standard divider & card border
+$color-border-focus: #C5C2BB;    // Active/focus border in Warm Silver
+$color-border-glow: rgba(197, 194, 187, 0.25); // Subtle warm silver glow
+
+// --- Typography Families (Mapped to Next.js CSS font variables) ---
+$font-heading: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$font-mono: var(--font-jetbrains-mono), "SFMono-Regular", Consolas, monospace;
+
+// --- Spacing Scale ---
+$space-xs: 0.25rem;   // 4px
+$space-sm: 0.5rem;    // 8px
+$space-md: 1rem;      // 16px
+$space-lg: 1.5rem;    // 24px
+$space-xl: 2rem;      // 32px
+$space-2xl: 3rem;     // 48px
+$space-3xl: 5rem;     // 80px
+$space-4xl: 7.5rem;   // 120px
+
+// --- Transitions & Easings ---
+$ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+$duration-fast: 0.2s;
+$duration-normal: 0.4s;
+$duration-slow: 0.8s;
+
+// --- Z-Index Layers ---
+$z-canvas: 0;
+$z-base: 1;
+$z-elevated: 10;
+$z-sticky-nav: 50;
+$z-modal: 100;
+$z-cursor: 999;
+$z-preloader: 1000;
