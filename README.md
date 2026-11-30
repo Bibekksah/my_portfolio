@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bibek Kumar Sah — Portfolio
 
-## Getting Started
+A responsive Next.js portfolio with a “Monochrome Noir — Cinematic Engineering” visual system, editorial monochrome portraits, a research-focused AI/ML case study, and profile metadata for search and LLM crawlers.
 
-First, run the development server:
+## Run locally
+
+Requires Node.js 20.9 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build and checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+npm start
+```
 
-## Learn More
+## Update portfolio information
 
-To learn more about Next.js, take a look at the following resources:
+- Edit personal information, profiles, projects, skills, and copy in `src/data/profile.ts`.
+- The home page is `src/app/page.tsx`.
+- The prescription project case study is `src/app/projects/prescription-ai/page.tsx`.
+- Design tokens and responsive styles are in `src/styles/_tokens.scss` and `src/app/globals.scss`.
+- The optimized portrait asset is `public/images/bibek-kumar-sah.webp`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Before deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin, for example `https://portfolio.example.com`. This value supplies canonical metadata and the absolute URLs in `sitemap.xml` and `robots.txt`. Without it, the site still runs, but the sitemap contains no URLs and canonical metadata is omitted.
 
-## Deploy on Vercel
+The contact form opens a prefilled message in the visitor’s email app; it does not send or store form data on a server. The email address comes from the public GitHub profile README.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The contact form sends messages through Resend’s server-side API to the address in `src/data/profile.ts`. The visitor’s email is set as the reply-to address. The portfolio app does not store submitted messages.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To enable delivery:
+
+1. Create a Resend API key and verify a sender domain/address with Resend.
+2. Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL`.
+3. Add both variables as server-side environment variables in the production hosting dashboard. Never expose the API key with a `NEXT_PUBLIC_` prefix or commit it to source control.
+
+Until these variables are configured, the form displays an error and visitors can use the direct email link.
+
+The downloadable resume is `public/Bibek_Kumar_Sah.pdf`.
+
+## Motion and accessibility
+
+GSAP and ScrollTrigger coordinate clipped section-heading reveals, portrait masks, and content transitions. Lenis is connected to the GSAP ticker on desktop. Small screens use native scrolling, and `prefers-reduced-motion` disables the animation setup. The page content remains server-rendered and readable without the animation script.

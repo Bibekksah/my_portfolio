@@ -1,0 +1,14 @@
+$ink: var(--ink);
+$surface: var(--surface);
+$surface-raised: var(--surface-raised);
+$text: var(--text);
+$muted: var(--muted);
+$subtle: var(--subtle);
+$accent: var(--accent);
+$line: var(--line);
+$shell: 1240px;
+$page-gutter: clamp(22px, 5.4vw, 88px);
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$duration-fast: 180ms;
+$duration-base: 320ms;

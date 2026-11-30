@@ -1,0 +1,188 @@
+
+@use "../styles/tokens" as *;
+
+/* Floating glass navigation dock */
+.site-header.side-nav {
+  position: fixed !important;
+  top: 50% !important;
+  left: clamp(14px, 2vw, 24px) !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none;
+  transform: translateY(-50%) !important;
+  z-index: 9999;
+  margin: 0 !important;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.site-header.side-nav .header-inner.side-nav__inner {
+  width: 66px;
+  max-width: 66px;
+  min-height: 0;
+  height: auto !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  overflow-y: auto;
+  max-height: calc(100svh - 28px);
+  padding: 12px 8px;
+  border: 1px solid rgba(var(--text-rgb), 0.13);
+  border-radius: 36px;
+  background: linear-gradient(
+    155deg,
+    rgba(var(--surface-rgb), 0.9),
+    rgba(var(--surface-rgb), 0.72)
+  );
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(var(--text-rgb), 0.07);
+}
+
+.site-header.side-nav .wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.site-header.side-nav .wordmark-mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--button-text);
+  background: var(--accent-fill);
+  border-radius: 13px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.site-header.side-nav .side-nav__links {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.site-header.side-nav .side-nav__links a {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  color: var(--subtle);
+  background: transparent;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.side-nav__links a:hover {
+  color: var(--text);
+  background: rgba(var(--text-rgb), 0.08);
+  transform: scale(1.08);
+}
+
+.site-header.side-nav .side-nav__links a.active,
+.site-header.side-nav .side-nav__links a[aria-current="location"] {
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
+  border-color: rgba(var(--accent-rgb), 0.28);
+}
+
+.site-header.side-nav .theme-toggle {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: rgba(var(--text-rgb), 0.05);
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.site-header.side-nav .theme-toggle:hover {
+  background: rgba(var(--accent-rgb), 0.12);
+  transform: rotate(15deg);
+}
+
+@media (min-width: 901px) {
+  main.page-shell,
+  main .page-shell,
+  .site-footer .page-shell {
+    width: min(calc(100% - #{$page-gutter} - 100px), #{$shell});
+    margin-right: auto;
+    margin-left: max(100px, calc((100% - #{$shell} + 100px) / 2));
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header.side-nav {
+    top: auto !important;
+    right: auto !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    left: 50% !important;
+    width: max-content !important;
+    max-width: calc(100vw - 20px);
+    transform: translateX(-50%) !important;
+  }
+
+  .site-header.side-nav .header-inner.side-nav__inner {
+    width: auto;
+    max-width: calc(100vw - 20px);
+    min-height: 0;
+    flex-direction: row;
+    gap: 8px;
+    overflow: visible;
+    padding: 8px 10px;
+    border-radius: 999px;
+  }
+
+  .site-header.side-nav .wordmark-mark,
+  .site-header.side-nav .theme-toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .site-header.side-nav .wordmark-mark {
+    font-size: 18px;
+  }
+
+  .site-header.side-nav .side-nav__links {
+    width: auto;
+    flex-direction: row;
+    gap: 2px;
+  }
+
+  .site-header.side-nav .side-nav__links a {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header.side-nav *,
+  .site-header.side-nav *::before,
+  .site-header.side-nav *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
