@@ -142,7 +142,7 @@
 
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -177,35 +177,57 @@ const links = [
 
 type Theme = "dark" | "light";
 
+const themeStorageKey = "portfolio-color-mode";
+const themeChangeEvent = "portfolio-theme-change";
+let currentTheme: Theme = "dark";
+
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(themeChangeEvent, onChange);
+
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(themeChangeEvent, onChange);
+  };
+}
+
+function getThemeSnapshot(): Theme {
+  try {
+    const savedTheme = window.localStorage.getItem(themeStorageKey);
+    currentTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+  } catch {
+    // Keep the in-memory theme when storage is unavailable.
+  }
+
+  return currentTheme;
+}
+
+function getServerThemeSnapshot(): Theme {
+  return "dark";
+}
+
+function updateThemeSnapshot(theme: Theme) {
+  currentTheme = theme;
+
+  try {
+    window.localStorage.setItem(themeStorageKey, theme);
+  } catch {
+    // Keep the selected theme for this visit if storage is unavailable.
+  }
+
+  window.dispatchEvent(new Event(themeChangeEvent));
+}
+
 export function Header() {
   const [activeSection, setActiveSection] = useState("about");
-  const [theme, setTheme] = useState<Theme>("dark");
+  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
 
   const pathname = usePathname();
 
-  // ---------------------------------------
-  // THEME INITIALIZATION
-  // ---------------------------------------
-
   useEffect(() => {
-    try {
-      const savedTheme = window.localStorage.getItem(
-        "portfolio-color-mode"
-      );
-
-      const initialTheme: Theme =
-        savedTheme === "light" || savedTheme === "dark"
-          ? savedTheme
-          : "dark";
-
-      setTheme(initialTheme);
-
-      document.documentElement.dataset.theme = initialTheme;
-      document.documentElement.style.colorScheme = initialTheme;
-    } catch {
-      document.documentElement.dataset.theme = "dark";
-    }
-  }, []);
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
 
   // ---------------------------------------
   // ACTIVE SECTION DETECTION
@@ -276,7 +298,7 @@ export function Header() {
     root.style.setProperty("--theme-y", `${originY}px`);
 
     const applyTheme = () => {
-      flushSync(() => setTheme(nextTheme));
+      flushSync(() => updateThemeSnapshot(nextTheme));
 
       root.dataset.theme = nextTheme;
       root.style.colorScheme = nextTheme;
@@ -299,15 +321,6 @@ export function Header() {
       transitionDocument.startViewTransition(applyTheme);
     } else {
       applyTheme();
-    }
-
-    try {
-      window.localStorage.setItem(
-        "portfolio-color-mode",
-        nextTheme
-      );
-    } catch {
-      // Theme remains active for this session.
     }
   };
 
