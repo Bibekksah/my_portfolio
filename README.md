@@ -37,6 +37,9 @@ Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin, for example `https://portf
 The contact form opens a prefilled message in the visitor’s email app; it does not send or store form data on a server. The email address comes from the public GitHub profile README.
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 7fd6dc2b (This is my portfolio)
 The contact form sends messages through Resend’s server-side API to the address in `src/data/profile.ts`. The visitor’s email is set as the reply-to address. The portfolio app does not store submitted messages.
 
 To enable delivery:
@@ -48,9 +51,12 @@ To enable delivery:
 Until these variables are configured, the form displays an error and visitors can use the direct email link.
 
 The downloadable resume is `public/Bibek_Kumar_Sah.pdf`.
+<<<<<<< HEAD
 =======
 No resume file was present in the supplied materials or the reviewed public repositories, so the site does not offer a fabricated download. Add a verified PDF at `public/resume.pdf` and link it from the hero or contact section when one is available.
 >>>>>>> 24b6454d (this is for testing portfolio)
+=======
+>>>>>>> 7fd6dc2b (This is my portfolio)
 
 ## Motion and accessibility
 

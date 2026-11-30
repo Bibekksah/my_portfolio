@@ -65,10 +65,14 @@ export default function PrescriptionProjectPage() {
             <div className="case-workflow">
               {project.workflow.map((step) => (
 <<<<<<< HEAD
+<<<<<<< HEAD
                 <article key={step.label}><span aria-hidden="true" /><h3>{step.label}</h3><p>{step.detail}</p></article>
 =======
                 <article key={step.number}><span>{step.number}</span><h3>{step.label}</h3><p>{step.detail}</p></article>
 >>>>>>> 24b6454d (this is for testing portfolio)
+=======
+                <article key={step.label}><span aria-hidden="true" /><h3>{step.label}</h3><p>{step.detail}</p></article>
+>>>>>>> 7fd6dc2b (This is my portfolio)
               ))}
             </div>
           </section>
@@ -90,10 +94,14 @@ export default function PrescriptionProjectPage() {
             <h2>The inputs are the hard part.</h2>
             <div className="challenge-grid">
 <<<<<<< HEAD
+<<<<<<< HEAD
               {project.challenges.map((challenge) => <p key={challenge}>{challenge}</p>)}
 =======
               {project.challenges.map((challenge, index) => <p key={challenge}><span>0{index + 1}</span>{challenge}</p>)}
 >>>>>>> 24b6454d (this is for testing portfolio)
+=======
+              {project.challenges.map((challenge) => <p key={challenge}>{challenge}</p>)}
+>>>>>>> 7fd6dc2b (This is my portfolio)
             </div>
           </section>
 

@@ -152,21 +152,6 @@ function AnimationOrchestrator() {
                     }
                 });
             });
-            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.toArray(".about-portrait-frame").forEach((element)=>{
-                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].fromTo(element, {
-                    clipPath: "inset(100% 0 0 0)"
-                }, {
-                    clipPath: "inset(0% 0 0 0)",
-                    duration: 1.35,
-                    delay: 0.12,
-                    ease: "power3.inOut",
-                    scrollTrigger: {
-                        trigger: element,
-                        start: "top 88%",
-                        once: true
-                    }
-                });
-            });
         }, document.body);
         let lenis;
         let ticker;
@@ -202,12 +187,141 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$dom$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-dom.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-ssr] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-up-right.js [app-ssr] (ecmascript) <export default as ArrowUpRight>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$menu$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Menu$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/menu.js [app-ssr] (ecmascript) <export default as Menu>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/x.js [app-ssr] (ecmascript) <export default as X>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$layers$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Layers3$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/layers.js [app-ssr] (ecmascript) <export default as Layers3>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$moon$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Moon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/moon.js [app-ssr] (ecmascript) <export default as Moon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$route$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Route$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/route.js [app-ssr] (ecmascript) <export default as Route>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$send$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Send$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/send.js [app-ssr] (ecmascript) <export default as Send>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sun$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Sun$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/sun.js [app-ssr] (ecmascript) <export default as Sun>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2d$round$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__UserRound$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/user-round.js [app-ssr] (ecmascript) <export default as UserRound>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$wrench$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Wrench$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/wrench.js [app-ssr] (ecmascript) <export default as Wrench>");
+// "use client";
+// import { useEffect, useState, type MouseEvent } from "react";
+// import { flushSync } from "react-dom";
+// import Link from "next/link";
+// import { usePathname } from "next/navigation";
+// import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+// const links = [
+//   { href: "/#about", label: "About", section: "about" },
+//   { href: "/#work", label: "Work", section: "work" },
+//   { href: "/#skills", label: "Toolkit", section: "skills" },
+//   { href: "/#journey", label: "Journey", section: "journey" },
+// ];
+// type Theme = "dark" | "light";
+// export function Header() {
+//   const [open, setOpen] = useState(false);
+//   const [activeSection, setActiveSection] = useState("about");
+//   const [theme, setTheme] = useState<Theme>("dark");
+//   const pathname = usePathname();
+//   useEffect(() => {
+//     try {
+//       const savedTheme = window.localStorage.getItem("portfolio-color-mode");
+//       const initialTheme: Theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+//       setTheme(initialTheme);
+//       document.documentElement.dataset.theme = initialTheme;
+//       document.documentElement.style.colorScheme = initialTheme;
+//     } catch {
+//       document.documentElement.dataset.theme = "dark";
+//     }
+//   }, []);
+//   useEffect(() => {
+//     if (pathname !== "/") return;
+//     const sections = ["about", "work", "skills", "journey", "contact"]
+//       .map((id) => document.getElementById(id))
+//       .filter((section): section is HTMLElement => section !== null);
+//     if (!sections.length) return;
+//     const observer = new IntersectionObserver(
+//       (entries) => {
+//         const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+//         if (visible[0]) setActiveSection(visible[0].target.id);
+//       },
+//       { rootMargin: "-22% 0px -62% 0px", threshold: [0, 0.15, 0.35, 0.65] },
+//     );
+//     sections.forEach((section) => observer.observe(section));
+//     return () => observer.disconnect();
+//   }, [pathname]);
+//   const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+//     const nextTheme: Theme = theme === "dark" ? "light" : "dark";
+//     const root = document.documentElement;
+//     const toggleBounds = event.currentTarget.getBoundingClientRect();
+//     const originX = event.clientX || toggleBounds.left + toggleBounds.width / 2;
+//     const originY = event.clientY || toggleBounds.top + toggleBounds.height / 2;
+//     root.style.setProperty("--theme-x", `${originX}px`);
+//     root.style.setProperty("--theme-y", `${originY}px`);
+//     const applyTheme = () => {
+//       flushSync(() => setTheme(nextTheme));
+//       root.dataset.theme = nextTheme;
+//       root.style.colorScheme = nextTheme;
+//     };
+//     const viewTransitionDocument = document as Document & {
+//       startViewTransition?: (update: () => void) => unknown;
+//     };
+//     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+//     if (!reduceMotion && typeof viewTransitionDocument.startViewTransition === "function") {
+//       viewTransitionDocument.startViewTransition(applyTheme);
+//     } else {
+//       applyTheme();
+//     }
+//     try {
+//       window.localStorage.setItem("portfolio-color-mode", nextTheme);
+//     } catch {
+//       // Keep the selected theme for this visit if storage is unavailable.
+//     }
+//   };
+//   return (
+//     <header className={`site-header${open ? " is-menu-open" : ""}`}>
+//       <div className="header-inner page-shell">
+//         <Link className="wordmark" href="/" aria-label="Bibek Kumar Sah, home" onClick={() => setOpen(false)}>
+//           <span className="wordmark-mark" aria-hidden="true">b.</span>
+//           <span className="wordmark-copy"><strong>BIBEK SAH</strong><small>AI / SYSTEMS</small></span>
+//         </Link>
+//         <button
+//           className="menu-toggle"
+//           type="button"
+//           aria-label={open ? "Close navigation" : "Open navigation"}
+//           aria-expanded={open}
+//           aria-controls="primary-navigation"
+//           onClick={() => setOpen((value) => !value)}
+//         >
+//           {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+//         </button>
+//         <nav id="primary-navigation" className={`primary-navigation${open ? " is-open" : ""}`} aria-label="Main navigation">
+//           {links.map((link) => (
+//             <Link
+//               key={link.href}
+//               href={link.href}
+//               aria-current={pathname === "/" && activeSection === link.section ? "location" : undefined}
+//               onClick={() => setOpen(false)}
+//             >
+//               {link.label}
+//             </Link>
+//           ))}
+//           <Link href="/#contact" aria-current={pathname === "/" && activeSection === "contact" ? "location" : undefined} onClick={() => setOpen(false)}>
+//             Contact
+//           </Link>
+//         </nav>
+//         <button
+//           className={`theme-toggle${theme === "light" ? " is-light" : ""}`}
+//           type="button"
+//           onClick={toggleTheme}
+//           aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+//           aria-pressed={theme === "light"}
+//         >
+//           {theme === "dark" ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+//           <span>{theme === "dark" ? "Light" : "Dark"}</span>
+//           <span className="theme-switch-track" aria-hidden="true"><i /></span>
+//         </button>
+//         <Link className="header-cta" href="/#contact" onClick={() => setOpen(false)}>
+//           Let’s talk <ArrowUpRight size={15} aria-hidden="true" />
+//         </Link>
+//       </div>
+//     </header>
+//   );
+// }
 "use client";
+;
 ;
 ;
 ;
@@ -215,62 +329,54 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 ;
 const links = [
     {
-        href: "/#home",
-        label: "Home",
-        section: "home"
-    },
-    {
         href: "/#about",
         label: "About",
-        section: "about"
+        section: "about",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2d$round$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__UserRound$3e$__["UserRound"]
     },
     {
         href: "/#work",
-        label: "Projects",
-        section: "work"
+        label: "Work",
+        section: "work",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$layers$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Layers3$3e$__["Layers3"]
     },
     {
         href: "/#skills",
-        label: "Skills",
-        section: "skills"
+        label: "Toolkit",
+        section: "skills",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$wrench$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Wrench$3e$__["Wrench"]
     },
     {
         href: "/#journey",
         label: "Journey",
-        section: "journey"
+        section: "journey",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$route$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Route$3e$__["Route"]
     }
 ];
 function Header() {
-    const [open, setOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
-    const [activeSection, setActiveSection] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("home");
-    const [scrolled, setScrolled] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [activeSection, setActiveSection] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("about");
+    const [theme, setTheme] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("dark");
     const pathname = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["usePathname"])();
+    // ---------------------------------------
+    // THEME INITIALIZATION
+    // ---------------------------------------
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
-        let frame = 0;
-        const updateScroll = ()=>{
-            cancelAnimationFrame(frame);
-            frame = requestAnimationFrame(()=>{
-                const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-                setScrolled(window.scrollY > 24);
-                document.documentElement.style.setProperty("--page-progress", String(scrollable > 0 ? window.scrollY / scrollable : 0));
-            });
-        };
-        updateScroll();
-        window.addEventListener("scroll", updateScroll, {
-            passive: true
-        });
-        window.addEventListener("resize", updateScroll);
-        return ()=>{
-            cancelAnimationFrame(frame);
-            window.removeEventListener("scroll", updateScroll);
-            window.removeEventListener("resize", updateScroll);
-            document.documentElement.style.removeProperty("--page-progress");
-        };
+        try {
+            const savedTheme = window.localStorage.getItem("portfolio-color-mode");
+            const initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+            setTheme(initialTheme);
+            document.documentElement.dataset.theme = initialTheme;
+            document.documentElement.style.colorScheme = initialTheme;
+        } catch  {
+            document.documentElement.dataset.theme = "dark";
+        }
     }, []);
+    // ---------------------------------------
+    // ACTIVE SECTION DETECTION
+    // ---------------------------------------
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         if (pathname !== "/") return;
         const sections = [
-            "home",
             "about",
             "work",
             "skills",
@@ -278,162 +384,175 @@ function Header() {
             "contact"
         ].map((id)=>document.getElementById(id)).filter((section)=>section !== null);
         if (!sections.length) return;
-        const observer = new IntersectionObserver((entries)=>{
-            const visible = entries.filter((entry)=>entry.isIntersecting).sort((a, b)=>b.intersectionRatio - a.intersectionRatio);
-            if (visible[0]) setActiveSection(visible[0].target.id);
-        }, {
-            rootMargin: "-22% 0px -62% 0px",
-            threshold: [
-                0,
-                0.1,
-                0.35,
-                0.65
-            ]
+        let animationFrame = null;
+        const updateActiveSection = ()=>{
+            const activationLine = window.innerHeight * 0.36;
+            let nextSection = sections[0].id;
+            for (const section of sections){
+                if (section.getBoundingClientRect().top > activationLine) break;
+                nextSection = section.id;
+            }
+            if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+                nextSection = sections[sections.length - 1].id;
+            }
+            setActiveSection((current)=>current === nextSection ? current : nextSection);
+        };
+        const scheduleUpdate = ()=>{
+            if (animationFrame !== null) return;
+            animationFrame = window.requestAnimationFrame(()=>{
+                animationFrame = null;
+                updateActiveSection();
+            });
+        };
+        window.addEventListener("scroll", scheduleUpdate, {
+            passive: true
         });
-        sections.forEach((section)=>observer.observe(section));
-        return ()=>observer.disconnect();
+        window.addEventListener("resize", scheduleUpdate);
+        scheduleUpdate();
+        return ()=>{
+            window.removeEventListener("scroll", scheduleUpdate);
+            window.removeEventListener("resize", scheduleUpdate);
+            if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+        };
     }, [
         pathname
     ]);
+    // ---------------------------------------
+    // THEME TRANSITION
+    // ---------------------------------------
+    const toggleTheme = (event)=>{
+        const nextTheme = theme === "dark" ? "light" : "dark";
+        const root = document.documentElement;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        const originX = event.clientX || bounds.left + bounds.width / 2;
+        const originY = event.clientY || bounds.top + bounds.height / 2;
+        root.style.setProperty("--theme-x", `${originX}px`);
+        root.style.setProperty("--theme-y", `${originY}px`);
+        const applyTheme = ()=>{
+            (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$dom$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["flushSync"])(()=>setTheme(nextTheme));
+            root.dataset.theme = nextTheme;
+            root.style.colorScheme = nextTheme;
+        };
+        const transitionDocument = document;
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduceMotion && typeof transitionDocument.startViewTransition === "function") {
+            transitionDocument.startViewTransition(applyTheme);
+        } else {
+            applyTheme();
+        }
+        try {
+            window.localStorage.setItem("portfolio-color-mode", nextTheme);
+        } catch  {
+        // Theme remains active for this session.
+        }
+    };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
-        className: `site-header${scrolled ? " is-scrolled" : ""}${open ? " is-menu-open" : ""}`,
-        children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "header-inner page-shell",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                        className: "wordmark",
-                        href: "/",
-                        "aria-label": "Bibek Kumar Sah, home",
-                        onClick: ()=>setOpen(false),
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "wordmark-mark",
-                                "aria-hidden": "true",
-                                children: [
-                                    "B",
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        children: "K"
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/Header.tsx",
-                                        lineNumber: 66,
-                                        columnNumber: 63
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/Header.tsx",
-                                lineNumber: 66,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                children: [
-                                    "Bibek Kumar Sah",
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "wordmark-dot",
-                                        children: "."
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/Header.tsx",
-                                        lineNumber: 67,
-                                        columnNumber: 32
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/Header.tsx",
-                                lineNumber: 67,
-                                columnNumber: 11
-                            }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/Header.tsx",
-                        lineNumber: 65,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                        className: "menu-toggle",
-                        type: "button",
-                        "aria-label": open ? "Close navigation" : "Open navigation",
-                        "aria-expanded": open,
-                        "aria-controls": "primary-navigation",
-                        onClick: ()=>setOpen((value)=>!value),
-                        children: open ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
-                            size: 20,
-                            "aria-hidden": "true"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/Header.tsx",
-                            lineNumber: 78,
-                            columnNumber: 19
-                        }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$menu$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Menu$3e$__["Menu"], {
-                            size: 20,
-                            "aria-hidden": "true"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/Header.tsx",
-                            lineNumber: 78,
-                            columnNumber: 56
-                        }, this)
+        className: "site-header side-nav",
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "header-inner side-nav__inner",
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                    className: "wordmark",
+                    href: "/",
+                    "aria-label": "Bibek Kumar Sah, home",
+                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "wordmark-mark",
+                        "aria-hidden": "true",
+                        children: "b."
                     }, void 0, false, {
                         fileName: "[project]/src/components/Header.tsx",
-                        lineNumber: 70,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
-                        id: "primary-navigation",
-                        className: `primary-navigation${open ? " is-open" : ""}`,
-                        "aria-label": "Main navigation",
-                        children: [
-                            links.map((link)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                                    href: link.href,
-                                    "aria-current": pathname === "/" && activeSection === link.section ? "location" : undefined,
-                                    onClick: ()=>setOpen(false),
-                                    children: link.label
-                                }, link.href, false, {
-                                    fileName: "[project]/src/components/Header.tsx",
-                                    lineNumber: 83,
-                                    columnNumber: 13
-                                }, this)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                                className: "nav-contact",
-                                href: "/#contact",
-                                onClick: ()=>setOpen(false),
-                                children: [
-                                    "Contact ",
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
-                                        size: 15,
-                                        "aria-hidden": "true"
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/Header.tsx",
-                                        lineNumber: 93,
-                                        columnNumber: 21
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/Header.tsx",
-                                lineNumber: 92,
-                                columnNumber: 11
-                            }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/Header.tsx",
-                        lineNumber: 81,
-                        columnNumber: 9
+                        lineNumber: 318,
+                        columnNumber: 11
                     }, this)
-                ]
-            }, void 0, true, {
-                fileName: "[project]/src/components/Header.tsx",
-                lineNumber: 64,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                className: "header-progress",
-                "aria-hidden": "true"
-            }, void 0, false, {
-                fileName: "[project]/src/components/Header.tsx",
-                lineNumber: 97,
-                columnNumber: 7
-            }, this)
-        ]
-    }, void 0, true, {
+                }, void 0, false, {
+                    fileName: "[project]/src/components/Header.tsx",
+                    lineNumber: 317,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
+                    className: "side-nav__links",
+                    "aria-label": "Main navigation",
+                    children: [
+                        links.map(({ href, label, section, icon: Icon })=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                href: href,
+                                className: pathname === "/" && activeSection === section ? "active" : "",
+                                "aria-current": pathname === "/" && activeSection === section ? "location" : undefined,
+                                "aria-label": label,
+                                title: label,
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
+                                    size: 18,
+                                    "aria-hidden": "true"
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/Header.tsx",
+                                    lineNumber: 331,
+                                    columnNumber: 15
+                                }, this)
+                            }, href, false, {
+                                fileName: "[project]/src/components/Header.tsx",
+                                lineNumber: 323,
+                                columnNumber: 13
+                            }, this)),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                            href: "/#contact",
+                            className: pathname === "/" && activeSection === "contact" ? "active" : "",
+                            "aria-current": pathname === "/" && activeSection === "contact" ? "location" : undefined,
+                            "aria-label": "Contact",
+                            title: "Contact",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$send$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Send$3e$__["Send"], {
+                                size: 18,
+                                "aria-hidden": "true"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/Header.tsx",
+                                lineNumber: 341,
+                                columnNumber: 13
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/Header.tsx",
+                            lineNumber: 334,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/components/Header.tsx",
+                    lineNumber: 321,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                    className: `theme-toggle${theme === "light" ? " is-light" : ""}`,
+                    type: "button",
+                    onClick: toggleTheme,
+                    "aria-label": `Switch to ${theme === "dark" ? "light" : "dark"} mode`,
+                    "aria-pressed": theme === "light",
+                    title: `Switch to ${theme === "dark" ? "light" : "dark"} mode`,
+                    children: theme === "dark" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sun$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Sun$3e$__["Sun"], {
+                        size: 17,
+                        "aria-hidden": "true"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/Header.tsx",
+                        lineNumber: 353,
+                        columnNumber: 31
+                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$moon$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Moon$3e$__["Moon"], {
+                        size: 17,
+                        "aria-hidden": "true"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/Header.tsx",
+                        lineNumber: 353,
+                        columnNumber: 70
+                    }, this)
+                }, void 0, false, {
+                    fileName: "[project]/src/components/Header.tsx",
+                    lineNumber: 345,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/components/Header.tsx",
+            lineNumber: 316,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
         fileName: "[project]/src/components/Header.tsx",
-        lineNumber: 63,
+        lineNumber: 315,
         columnNumber: 5
     }, this);
 }
@@ -505,7 +624,15 @@ function ParticleBackground() {
         let pointerActive = false;
         let frameId = 0;
         let previousFrame = 0;
+        let particleColor = "197, 255, 108";
+        let highlightColor = "242, 244, 237";
         const frameInterval = window.innerWidth < 700 ? 42 : 34;
+        const updateColors = ()=>{
+            const styles = getComputedStyle(document.documentElement);
+            particleColor = styles.getPropertyValue("--particle-rgb").trim() || particleColor;
+            highlightColor = styles.getPropertyValue("--particle-highlight-rgb").trim() || highlightColor;
+        };
+        updateColors();
         const draw = (time)=>{
             frameId = 0;
             if (document.visibilityState === "hidden") return;
@@ -587,7 +714,7 @@ function ParticleBackground() {
                             context.moveTo(particle.x, particle.y);
                             context.lineTo(neighbor.x, neighbor.y);
                             context.lineWidth = 0.45 + Math.min(particle.z, neighbor.z) * 0.38;
-                            context.strokeStyle = `rgba(197, 194, 187, ${alpha})`;
+                            context.strokeStyle = `rgba(${particleColor}, ${alpha})`;
                             context.stroke();
                         }
                     }
@@ -599,7 +726,7 @@ function ParticleBackground() {
                 const brightPoint = index % 13 === 0;
                 context.beginPath();
                 context.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
-                context.fillStyle = brightPoint ? `rgba(245, 245, 245, ${(0.28 + particle.z * 0.55) * sceneOpacity})` : `rgba(197, 194, 187, ${(0.14 + particle.z * 0.38) * sceneOpacity})`;
+                context.fillStyle = brightPoint ? `rgba(${highlightColor}, ${(0.28 + particle.z * 0.55) * sceneOpacity})` : `rgba(${particleColor}, ${(0.14 + particle.z * 0.38) * sceneOpacity})`;
                 context.fill();
             }
             if (!staticMode) frameId = window.requestAnimationFrame(draw);
@@ -651,6 +778,17 @@ function ParticleBackground() {
                 scheduleDraw();
             }
         };
+        const themeObserver = new MutationObserver(()=>{
+            updateColors();
+            previousFrame = 0;
+            scheduleDraw();
+        });
+        themeObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: [
+                "data-theme"
+            ]
+        });
         const sectionObserver = new IntersectionObserver((entries)=>{
             const visible = entries.filter((entry)=>entry.isIntersecting).sort((a, b)=>b.intersectionRatio - a.intersectionRatio);
             const nextScene = visible[0]?.target.getAttribute("data-particle-scene");
@@ -680,6 +818,7 @@ function ParticleBackground() {
         return ()=>{
             if (frameId) window.cancelAnimationFrame(frameId);
             sectionObserver.disconnect();
+            themeObserver.disconnect();
             window.removeEventListener("resize", resize);
             window.removeEventListener("pointermove", onPointerMove);
             window.removeEventListener("pointerleave", onPointerLeave);
@@ -692,7 +831,7 @@ function ParticleBackground() {
         "aria-hidden": "true"
     }, void 0, false, {
         fileName: "[project]/src/components/ParticleBackground.tsx",
-        lineNumber: 228,
+        lineNumber: 245,
         columnNumber: 10
     }, this);
 }

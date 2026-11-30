@@ -1,4 +1,7 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 7fd6dc2b (This is my portfolio)
 // "use client";
 
 // import { useEffect, useState, type MouseEvent } from "react";
@@ -141,6 +144,7 @@
 
 
 
+<<<<<<< HEAD
 "use client";
 
 import { useEffect, useState, useSyncExternalStore, type MouseEvent } from "react";
@@ -371,104 +375,226 @@ export function Header() {
   );
 }
 =======
+=======
+>>>>>>> 7fd6dc2b (This is my portfolio)
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Layers3, Moon, Route, Send, Sun, UserRound, Wrench } from "lucide-react";
 
 const links = [
-  { href: "/#home", label: "Home", section: "home" },
-  { href: "/#about", label: "About", section: "about" },
-  { href: "/#work", label: "Projects", section: "work" },
-  { href: "/#skills", label: "Skills", section: "skills" },
-  { href: "/#journey", label: "Journey", section: "journey" },
+  {
+    href: "/#about",
+    label: "About",
+    section: "about",
+    icon: UserRound,
+  },
+  {
+    href: "/#work",
+    label: "Work",
+    section: "work",
+    icon: Layers3,
+  },
+  {
+    href: "/#skills",
+    label: "Toolkit",
+    section: "skills",
+    icon: Wrench,
+  },
+  {
+    href: "/#journey",
+    label: "Journey",
+    section: "journey",
+    icon: Route,
+  },
 ];
 
+type Theme = "dark" | "light";
+
 export function Header() {
-  const [open, setOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("about");
+  const [theme, setTheme] = useState<Theme>("dark");
+
   const pathname = usePathname();
 
-  useEffect(() => {
-    let frame = 0;
-    const updateScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        setScrolled(window.scrollY > 24);
-        document.documentElement.style.setProperty("--page-progress", String(scrollable > 0 ? window.scrollY / scrollable : 0));
-      });
-    };
+  // ---------------------------------------
+  // THEME INITIALIZATION
+  // ---------------------------------------
 
-    updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("resize", updateScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", updateScroll);
-      window.removeEventListener("resize", updateScroll);
-      document.documentElement.style.removeProperty("--page-progress");
-    };
+  useEffect(() => {
+    try {
+      const savedTheme = window.localStorage.getItem(
+        "portfolio-color-mode"
+      );
+
+      const initialTheme: Theme =
+        savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : "dark";
+
+      setTheme(initialTheme);
+
+      document.documentElement.dataset.theme = initialTheme;
+      document.documentElement.style.colorScheme = initialTheme;
+    } catch {
+      document.documentElement.dataset.theme = "dark";
+    }
   }, []);
+
+  // ---------------------------------------
+  // ACTIVE SECTION DETECTION
+  // ---------------------------------------
 
   useEffect(() => {
     if (pathname !== "/") return;
-    const sections = ["home", "about", "work", "skills", "journey", "contact"]
+
+    const sections = ["about", "work", "skills", "journey", "contact"]
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
+
     if (!sections.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) setActiveSection(visible[0].target.id);
-      },
-      { rootMargin: "-22% 0px -62% 0px", threshold: [0, 0.1, 0.35, 0.65] },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    let animationFrame: number | null = null;
+    const updateActiveSection = () => {
+      const activationLine = window.innerHeight * 0.36;
+      let nextSection = sections[0].id;
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > activationLine) break;
+        nextSection = section.id;
+      }
+
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        nextSection = sections[sections.length - 1].id;
+      }
+
+      setActiveSection((current) => current === nextSection ? current : nextSection);
+    };
+    const scheduleUpdate = () => {
+      if (animationFrame !== null) return;
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = null;
+        updateActiveSection();
+      });
+    };
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    scheduleUpdate();
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+    };
   }, [pathname]);
 
+  // ---------------------------------------
+  // THEME TRANSITION
+  // ---------------------------------------
+
+  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+    const nextTheme: Theme =
+      theme === "dark" ? "light" : "dark";
+
+    const root = document.documentElement;
+    const bounds = event.currentTarget.getBoundingClientRect();
+
+    const originX =
+      event.clientX || bounds.left + bounds.width / 2;
+
+    const originY =
+      event.clientY || bounds.top + bounds.height / 2;
+
+    root.style.setProperty("--theme-x", `${originX}px`);
+    root.style.setProperty("--theme-y", `${originY}px`);
+
+    const applyTheme = () => {
+      flushSync(() => setTheme(nextTheme));
+
+      root.dataset.theme = nextTheme;
+      root.style.colorScheme = nextTheme;
+    };
+
+    const transitionDocument = document as Document & {
+      startViewTransition?: (
+        update: () => void
+      ) => unknown;
+    };
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+      !reduceMotion &&
+      typeof transitionDocument.startViewTransition === "function"
+    ) {
+      transitionDocument.startViewTransition(applyTheme);
+    } else {
+      applyTheme();
+    }
+
+    try {
+      window.localStorage.setItem(
+        "portfolio-color-mode",
+        nextTheme
+      );
+    } catch {
+      // Theme remains active for this session.
+    }
+  };
+
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-menu-open" : ""}`}>
-      <div className="header-inner page-shell">
-        <Link className="wordmark" href="/" aria-label="Bibek Kumar Sah, home" onClick={() => setOpen(false)}>
-          <span className="wordmark-mark" aria-hidden="true">B<span>K</span></span>
-          <span>Bibek Kumar Sah<span className="wordmark-dot">.</span></span>
+    <header className="site-header side-nav">
+      <div className="header-inner side-nav__inner">
+        <Link className="wordmark" href="/" aria-label="Bibek Kumar Sah, home">
+          <span className="wordmark-mark" aria-hidden="true">b.</span>
         </Link>
 
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          aria-expanded={open}
-          aria-controls="primary-navigation"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-        </button>
-
-        <nav id="primary-navigation" className={`primary-navigation${open ? " is-open" : ""}`} aria-label="Main navigation">
-          {links.map((link) => (
+        <nav className="side-nav__links" aria-label="Main navigation">
+          {links.map(({ href, label, section, icon: Icon }) => (
             <Link
-              key={link.href}
-              href={link.href}
-              aria-current={pathname === "/" && activeSection === link.section ? "location" : undefined}
-              onClick={() => setOpen(false)}
+              key={href}
+              href={href}
+              className={pathname === "/" && activeSection === section ? "active" : ""}
+              aria-current={pathname === "/" && activeSection === section ? "location" : undefined}
+              aria-label={label}
+              title={label}
             >
-              {link.label}
+              <Icon size={18} aria-hidden="true" />
             </Link>
           ))}
-          <Link className="nav-contact" href="/#contact" onClick={() => setOpen(false)}>
-            Contact <ArrowUpRight size={15} aria-hidden="true" />
+          <Link
+            href="/#contact"
+            className={pathname === "/" && activeSection === "contact" ? "active" : ""}
+            aria-current={pathname === "/" && activeSection === "contact" ? "location" : undefined}
+            aria-label="Contact"
+            title="Contact"
+          >
+            <Send size={18} aria-hidden="true" />
           </Link>
         </nav>
+
+        <button
+          className={`theme-toggle${theme === "light" ? " is-light" : ""}`}
+          type="button"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          aria-pressed={theme === "light"}
+          title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        >
+          {theme === "dark" ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+        </button>
       </div>
-      <span className="header-progress" aria-hidden="true" />
     </header>
   );
+<<<<<<< HEAD
 }
 >>>>>>> 24b6454d (this is for testing portfolio)
+=======
+}
+>>>>>>> 7fd6dc2b (This is my portfolio)

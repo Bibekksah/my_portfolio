@@ -57,16 +57,22 @@ export const profile = {
     },
     workflow: [
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 7fd6dc2b (This is my portfolio)
       { label: "Prepare", detail: "Inspect prescription images and prepare inputs for analysis." },
       { label: "Recognize", detail: "Explore preprocessing and OCR for difficult handwriting." },
       { label: "Predict", detail: "Generate medicine-name candidates with ML components." },
       { label: "Verify", detail: "Connect candidate names to medicine information for review." },
+<<<<<<< HEAD
 =======
       { number: "01", label: "Prepare", detail: "Inspect prescription images and prepare inputs for analysis." },
       { number: "02", label: "Recognize", detail: "Explore preprocessing and OCR for difficult handwriting." },
       { number: "03", label: "Predict", detail: "Generate medicine-name candidates with ML components." },
       { number: "04", label: "Verify", detail: "Connect candidate names to medicine information for review." },
 >>>>>>> 24b6454d (this is for testing portfolio)
+=======
+>>>>>>> 7fd6dc2b (This is my portfolio)
     ],
     challenges: [
       "Handwriting varies from person to person.",
@@ -78,6 +84,9 @@ export const profile = {
   experiments: [
     {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 7fd6dc2b (This is my portfolio)
       title: "SCADA Factory Monitoring",
       type: "Systems engineering · C++ / Qt6",
       description:
@@ -94,8 +103,11 @@ export const profile = {
       url: "https://github.com/Bibekksah",
     },
     {
+<<<<<<< HEAD
 =======
 >>>>>>> 24b6454d (this is for testing portfolio)
+=======
+>>>>>>> 7fd6dc2b (This is my portfolio)
       title: "Spam Email Classifier",
       type: "NLP · Learning project",
       description:
@@ -127,10 +139,14 @@ export const profile = {
       title: "Programming practice",
       note: "Languages referenced in my coursework and public code.",
 <<<<<<< HEAD
+<<<<<<< HEAD
       items: ["Python", "C", "C++", "Java", "JavaScript", "TypeScript", "SQL"],
 =======
       items: ["Python", "C", "C++"],
 >>>>>>> 24b6454d (this is for testing portfolio)
+=======
+      items: ["Python", "C", "C++", "Java", "JavaScript", "TypeScript", "SQL"],
+>>>>>>> 7fd6dc2b (This is my portfolio)
     },
   ],
   focus: [

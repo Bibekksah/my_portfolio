@@ -63,6 +63,7 @@ export function AnimationOrchestrator() {
       });
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
       gsap.utils.toArray<HTMLElement>(".about-portrait-frame").forEach((element) => {
         gsap.fromTo(
@@ -82,6 +83,8 @@ export function AnimationOrchestrator() {
         );
         });
 >>>>>>> 24b6454d (this is for testing portfolio)
+=======
+>>>>>>> 7fd6dc2b (This is my portfolio)
     }, document.body);
 
     let lenis: Lenis | undefined;

@@ -523,8 +523,8 @@ const metadata = {
     } : {}
 };
 const viewport = {
-    themeColor: "#080808",
-    colorScheme: "dark"
+    themeColor: "#0d120e",
+    colorScheme: "dark light"
 };
 function PersonJsonLd() {
     const person = {
@@ -900,22 +900,18 @@ const profile = {
         },
         workflow: [
             {
-                number: "01",
                 label: "Prepare",
                 detail: "Inspect prescription images and prepare inputs for analysis."
             },
             {
-                number: "02",
                 label: "Recognize",
                 detail: "Explore preprocessing and OCR for difficult handwriting."
             },
             {
-                number: "03",
                 label: "Predict",
                 detail: "Generate medicine-name candidates with ML components."
             },
             {
-                number: "04",
                 label: "Verify",
                 detail: "Connect candidate names to medicine information for review."
             }
@@ -928,6 +924,31 @@ const profile = {
         ]
     },
     experiments: [
+        {
+            title: "SCADA Factory Monitoring",
+            type: "Systems engineering · C++ / Qt6",
+            description: "A desktop monitoring project for simulated factory machines, with live charts, alarm states, and SQLite-backed operator access.",
+            stack: [
+                "C++",
+                "Qt6",
+                "Qt Charts",
+                "SQLite",
+                "CMake"
+            ],
+            url: "https://github.com/Bibekksah/SCADA_System"
+        },
+        {
+            title: "AI Citation Verification",
+            type: "NLP · FastAPI prototype",
+            description: "A modular prototype that checks citation links and surfaces evidence signals for claims in AI-generated text.",
+            stack: [
+                "Python",
+                "FastAPI",
+                "NLP",
+                "REST APIs"
+            ],
+            url: "https://github.com/Bibekksah"
+        },
         {
             title: "Spam Email Classifier",
             type: "NLP · Learning project",
@@ -986,7 +1007,11 @@ const profile = {
             items: [
                 "Python",
                 "C",
-                "C++"
+                "C++",
+                "Java",
+                "JavaScript",
+                "TypeScript",
+                "SQL"
             ]
         }
     ],
