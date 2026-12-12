@@ -62,6 +62,26 @@ export function AnimationOrchestrator() {
         );
       });
 
+<<<<<<< HEAD
+=======
+      gsap.utils.toArray<HTMLElement>(".about-portrait-frame").forEach((element) => {
+        gsap.fromTo(
+          element,
+          { clipPath: "inset(100% 0 0 0)" },
+          {
+            clipPath: "inset(0% 0 0 0)",
+            duration: 1.35,
+            delay: 0.12,
+            ease: "power3.inOut",
+            scrollTrigger: {
+              trigger: element,
+              start: "top 88%",
+              once: true,
+            },
+          },
+        );
+        });
+>>>>>>> 24b6454d (this is for testing portfolio)
     }, document.body);
 
     let lenis: Lenis | undefined;

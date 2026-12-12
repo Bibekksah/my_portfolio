@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 $ink: var(--ink);
 $surface: var(--surface);
 $surface-raised: var(--surface-raised);
@@ -6,6 +7,16 @@ $muted: var(--muted);
 $subtle: var(--subtle);
 $accent: var(--accent);
 $line: var(--line);
+=======
+$ink: #080808;
+$surface: #111111;
+$surface-raised: #191919;
+$text: #f5f5f5;
+$muted: #8a8f98;
+$subtle: #74777d;
+$accent: #c5c2bb;
+$line: #292929;
+>>>>>>> 24b6454d (this is for testing portfolio)
 $shell: 1240px;
 $page-gutter: clamp(22px, 5.4vw, 88px);
 

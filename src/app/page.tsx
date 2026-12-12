@@ -1,5 +1,11 @@
+<<<<<<< HEAD
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Download, Github, Linkedin, MoveUpRight } from "lucide-react";
+=======
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, MoveUpRight } from "lucide-react";
+>>>>>>> 24b6454d (this is for testing portfolio)
 import { ProjectFeature } from "@/components/ProjectFeature";
 import { ContactComposer } from "@/components/ContactComposer";
 import { AsciiPortrait } from "@/components/AsciiPortrait";
@@ -7,10 +13,17 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { profile } from "@/data/profile";
 
 const approach = [
+<<<<<<< HEAD
   { title: "Understand", text: "Start with the problem, the people affected, and what a useful result would mean." },
   { title: "Explore", text: "Inspect the data, research approaches, and make assumptions visible before building." },
   { title: "Build", text: "Connect the model and software into a small, testable working flow." },
   { title: "Evaluate", text: "Look for failure cases, check limitations, and improve the parts that need it." },
+=======
+  { number: "01", title: "Understand", text: "Start with the problem, the people affected, and what a useful result would mean." },
+  { number: "02", title: "Explore", text: "Inspect the data, research approaches, and make assumptions visible before building." },
+  { number: "03", title: "Build", text: "Connect the model and software into a small, testable working flow." },
+  { number: "04", title: "Evaluate", text: "Look for failure cases, check limitations, and improve the parts that need it." },
+>>>>>>> 24b6454d (this is for testing portfolio)
 ];
 
 export default function HomePage() {
@@ -18,8 +31,13 @@ export default function HomePage() {
     <main id="main">
       <section className="hero page-shell" id="home" aria-labelledby="hero-title" data-particle-scene="hero">
         <div className="hero-copy" data-reveal>
+<<<<<<< HEAD
           <div className="hero-prelude" aria-label="Bibek Kumar Sah">
             <span className="hero-monogram" aria-hidden="true">b.</span>
+=======
+          <div className="hero-prelude" aria-label="Bibek Kumar Sah, profile 01">
+            <span className="hero-monogram" aria-hidden="true">B<span>K</span></span>
+>>>>>>> 24b6454d (this is for testing portfolio)
             <span className="hero-rule" aria-hidden="true" />
             <span className="hero-kicker"><span className="signal-dot" /> AI/ML ENGINEERING · CSE ’27</span>
           </div>
@@ -31,9 +49,12 @@ export default function HomePage() {
           <div className="hero-actions">
             <Link className="button button-primary" href="#work">Explore my work <ArrowRight size={17} aria-hidden="true" /></Link>
             <Link className="button button-quiet" href="#contact">Start a conversation <ArrowUpRight size={16} aria-hidden="true" /></Link>
+<<<<<<< HEAD
             <Link className="button button-quiet" href="/Bibek_Kumar_Sah.pdf" download="Bibek_Kumar_Sah.pdf">
               Download resume <Download size={16} aria-hidden="true" />
             </Link>
+=======
+>>>>>>> 24b6454d (this is for testing portfolio)
           </div>
           <div className="hero-socials" aria-label="Social profiles">
             <a href={profile.links.github} target="_blank" rel="noreferrer"><Github size={16} aria-hidden="true" /> GitHub</a>
@@ -44,14 +65,22 @@ export default function HomePage() {
         </div>
 
         <div className="hero-portrait-wrap" data-reveal>
+<<<<<<< HEAD
+=======
+          <div className="portrait-index"><span>01 — PROFILE</span><span>AI / ML</span></div>
+>>>>>>> 24b6454d (this is for testing portfolio)
           <div className="portrait-frame">
             <AsciiPortrait
               alt="Bibek Kumar Sah, wearing glasses and a dark shirt"
               priority
               sizes="(max-width: 760px) 84vw, (max-width: 1100px) 42vw, 470px"
             />
+<<<<<<< HEAD
             {/* <div className="portrait-shade" /> */}
             <div className="portrait-shine" />
+=======
+            <div className="portrait-shade" />
+>>>>>>> 24b6454d (this is for testing portfolio)
             <div className="portrait-caption">
               <span className="portrait-caption-label">CURRENTLY EXPLORING</span>
               <strong>OCR + machine learning</strong>
@@ -59,6 +88,7 @@ export default function HomePage() {
               <small>From handwritten input to reviewable predictions</small>
             </div>
           </div>
+<<<<<<< HEAD
         </div>
 
         <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={20} aria-hidden="true" /></a>
@@ -66,14 +96,41 @@ export default function HomePage() {
 
       <section className="section about-section page-shell" id="about" aria-labelledby="about-title" data-particle-scene="about">
         <SectionHeading id="about-title" eyebrow="A little about me" title="Curiosity, made practical." description="I learn best by making an idea work, then finding out where it breaks." />
+=======
+          <div className="portrait-coordinate">PROFILE STUDY · 01</div>
+        </div>
+
+        <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={15} aria-hidden="true" /></a>
+        <div className="hero-background-mark" aria-hidden="true">01</div>
+      </section>
+
+      <section className="section about-section page-shell" id="about" aria-labelledby="about-title" data-particle-scene="about">
+        <SectionHeading id="about-title" index="01" eyebrow="A little about me" title="Curiosity, made practical." description="I learn best by making an idea work, then finding out where it breaks." />
+>>>>>>> 24b6454d (this is for testing portfolio)
         <div className="about-grid">
           <div className="about-main" data-reveal>
             <h3>I’m building my foundations in intelligent software.</h3>
             <p>{profile.about}</p>
             <p>{profile.philosophy}</p>
           </div>
+<<<<<<< HEAD
           <aside className="education-card" data-reveal aria-label="Education">
             <div className="card-overline"><span>EDUCATION</span></div>
+=======
+          <figure className="about-portrait" data-reveal>
+            <div className="about-portrait-frame">
+              <Image
+                src="/images/bibek-kumar-sah.webp"
+                alt="Bibek Kumar Sah, in a black-and-white portrait"
+                fill
+                sizes="(max-width: 760px) 90vw, 25vw"
+              />
+            </div>
+            <figcaption className="about-portrait-caption"><span>PROFILE STUDY</span><span>01 / 02</span></figcaption>
+          </figure>
+          <aside className="education-card" data-reveal aria-label="Education">
+            <div className="card-overline"><span>EDUCATION</span><span>01 / 01</span></div>
+>>>>>>> 24b6454d (this is for testing portfolio)
             <div className="education-glyph" aria-hidden="true">B.Tech</div>
             <h3>Computer Science &amp; Engineering</h3>
             <p>Specialization in Artificial Intelligence and Machine Learning</p>
@@ -82,19 +139,33 @@ export default function HomePage() {
         </div>
       </section>
 
+<<<<<<< HEAD
       <a className="scroll-cue" href="#work"></a>
       <section className="section work-section page-shell" id="work" aria-labelledby="work-title" data-particle-scene="projects">
         <SectionHeading
           id="work-title"
+=======
+      <section className="section work-section page-shell" id="work" aria-labelledby="work-title" data-particle-scene="projects">
+        <SectionHeading
+          id="work-title"
+          index="02"
+>>>>>>> 24b6454d (this is for testing portfolio)
           eyebrow="Selected work"
           title="A problem worth working through."
           description="I’m prioritizing depth over a long list. This ongoing academic project is where I’m learning to connect data, models, and software into one workflow."
         />
         <ProjectFeature />
+<<<<<<< HEAD
         <div className="experiments-grid" aria-label="More projects and experiments">
           {profile.experiments.map((experiment) => (
             <article className="experiment-card" key={experiment.title} data-reveal>
               <div className="experiment-top"><span>PROJECT NOTE</span><a href={experiment.url} target="_blank" rel="noreferrer" aria-label={`View ${experiment.title} on GitHub`}><Github size={16} aria-hidden="true" /></a></div>
+=======
+        <div className="experiments-grid" aria-label="Other machine learning experiments">
+          {profile.experiments.map((experiment, index) => (
+            <article className="experiment-card" key={experiment.title} data-reveal>
+              <div className="experiment-top"><span>0{index + 2} / EXPERIMENT</span><a href={experiment.url} target="_blank" rel="noreferrer" aria-label={`View ${experiment.title} on GitHub`}><ArrowUpRight size={16} /></a></div>
+>>>>>>> 24b6454d (this is for testing portfolio)
               <p className="eyebrow">{experiment.type}</p>
               <h3>{experiment.title}</h3>
               <p className="experiment-description">{experiment.description}</p>
@@ -111,10 +182,18 @@ export default function HomePage() {
 
       <section className="section approach-section" id="approach" aria-labelledby="approach-title" data-particle-scene="quiet">
         <div className="page-shell">
+<<<<<<< HEAD
           <SectionHeading id="approach-title" eyebrow="How I approach a problem" title="From a question to something testable." description="A practical loop shaped by the work I’m doing now." />
           <div className="approach-grid">
             {approach.map((step) => (
               <article className="approach-step" key={step.title} data-reveal>
+=======
+          <SectionHeading id="approach-title" index="03" eyebrow="How I approach a problem" title="From a question to something testable." description="A practical loop shaped by the work I’m doing now." />
+          <div className="approach-grid">
+            {approach.map((step) => (
+              <article className="approach-step" key={step.number} data-reveal>
+                <span className="approach-number">{step.number}</span>
+>>>>>>> 24b6454d (this is for testing portfolio)
                 <div className="approach-marker" aria-hidden="true"><span /></div>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
@@ -126,10 +205,18 @@ export default function HomePage() {
       </section>
 
       <section className="section skills-section page-shell" id="skills" aria-labelledby="skills-title" data-particle-scene="skills">
+<<<<<<< HEAD
         <SectionHeading id="skills-title" eyebrow="Tools & learning" title="What I use. What I’m exploring." description="A snapshot of hands-on project tools alongside the areas I want to understand more deeply." />
         <div className="skills-grid">
           {profile.skills.map((group) => (
             <article className="skill-group" key={group.title} data-reveal>
+=======
+        <SectionHeading id="skills-title" index="04" eyebrow="Tools & learning" title="What I use. What I’m exploring." description="A snapshot of hands-on project tools alongside the areas I want to understand more deeply." />
+        <div className="skills-grid">
+          {profile.skills.map((group, index) => (
+            <article className="skill-group" key={group.title} data-reveal>
+              <div className="skill-group-top"><span>0{index + 1}</span><span className="skill-orbit" aria-hidden="true" /></div>
+>>>>>>> 24b6454d (this is for testing portfolio)
               <h3>{group.title}</h3>
               <p>{group.note}</p>
               <ul className="skill-tags">
@@ -141,7 +228,11 @@ export default function HomePage() {
       </section>
 
       <section className="section journey-section page-shell" id="journey" aria-labelledby="journey-title" data-particle-scene="quiet">
+<<<<<<< HEAD
         <SectionHeading id="journey-title" eyebrow="The path so far" title="Learning through real constraints." description="My current journey is academic and project-based, with room to keep growing." />
+=======
+        <SectionHeading id="journey-title" index="05" eyebrow="The path so far" title="Learning through real constraints." description="My current journey is academic and project-based, with room to keep growing." />
+>>>>>>> 24b6454d (this is for testing portfolio)
         <div className="journey-list">
           <article className="journey-item" data-reveal>
             <div className="journey-date">NOW <span>— {profile.expectedGraduation}</span></div>
@@ -170,11 +261,19 @@ export default function HomePage() {
       <section className="section focus-section" id="focus" aria-labelledby="focus-title" data-particle-scene="quiet">
         <div className="page-shell focus-layout">
           <div>
+<<<<<<< HEAD
             <SectionHeading id="focus-title" eyebrow="What’s next" title="Keep exploring. Build with care." description="These are learning directions and ambitions—not completed credentials or claims." />
           </div>
           <div className="focus-list">
             {profile.focus.map((item) => (
               <div className="focus-item" key={item} data-reveal><p>{item}</p><ArrowUpRight size={15} aria-hidden="true" /></div>
+=======
+            <SectionHeading id="focus-title" index="06" eyebrow="What’s next" title="Keep exploring. Build with care." description="These are learning directions and ambitions—not completed credentials or claims." />
+          </div>
+          <div className="focus-list">
+            {profile.focus.map((item, index) => (
+              <div className="focus-item" key={item} data-reveal><span>0{index + 1}</span><p>{item}</p><ArrowUpRight size={15} aria-hidden="true" /></div>
+>>>>>>> 24b6454d (this is for testing portfolio)
             ))}
           </div>
         </div>
@@ -182,7 +281,11 @@ export default function HomePage() {
 
       <section className="contact-section page-shell" id="contact" aria-labelledby="contact-title" data-particle-scene="contact">
         <div className="contact-panel" data-reveal>
+<<<<<<< HEAD
           <div className="contact-topline"><span>CONNECTIONS</span><span className="contact-pulse"><i /> OPEN TO A CONVERSATION</span></div>
+=======
+          <div className="contact-topline"><span>07 / CONNECTIONS</span><span className="contact-pulse"><i /> OPEN TO A CONVERSATION</span></div>
+>>>>>>> 24b6454d (this is for testing portfolio)
           <div className="contact-content">
             <div>
               <p className="eyebrow">Let’s connect</p>

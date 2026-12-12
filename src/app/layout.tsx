@@ -52,8 +52,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+<<<<<<< HEAD
   themeColor: "#0d120e",
   colorScheme: "dark light",
+=======
+  themeColor: "#080808",
+  colorScheme: "dark",
+>>>>>>> 24b6454d (this is for testing portfolio)
 };
 
 function PersonJsonLd() {
