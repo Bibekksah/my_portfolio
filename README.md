@@ -31,15 +31,7 @@ Visit [localhost:3000](http://localhost:3000). Run `npm start` to serve the Next
 4. Run `npm run preview` to build and test on the local Workers runtime. For a manual deployment, run `npm run build:cloudflare` and then `npm run deploy`. For a Workers Builds deployment, use those as the build and deploy commands.
 5. Verify the production homepage, a project, a journal article, `/sitemap.xml` and `/robots.txt` after publishing. Check that Cloudflare serves the current documents and permits Googlebot to fetch them.
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 7fd6dc2b (This is my portfolio)
-The contact form sends messages through Resend’s server-side API to the address in `src/data/profile.ts`. The visitor’s email is set as the reply-to address. The portfolio app does not store submitted messages.
-=======
 Portrait variants and the social card are shipped as static assets. Google Fonts are self-hosted in the Next.js build output.
->>>>>>> a4238c80 (updating SEO performance)
 
 [Cloudflare OpenNext setup](https://developers.cloudflare.com/workers/framework-guides/web-apps/opennext/) · [OpenNext environment variables](https://opennext.js.org/cloudflare/howtos/env-vars)
 
@@ -49,18 +41,4 @@ Portrait variants and the social card are shipped as static assets. Google Fonts
 2. To verify with an HTML tag, add a **URL-prefix** property for `https://bibekkumarsah0.com.np/`. Set `GOOGLE_SITE_VERIFICATION` to the tag’s content value in the build environment, rebuild and deploy, then select **Verify**.
 3. Submit `https://bibekkumarsah0.com.np/sitemap.xml` under **Sitemaps**. Use **URL Inspection** to test the homepage and request indexing. Inspect an example case study and article to check that Google can fetch them and sees the intended canonical URL.
 
-<<<<<<< HEAD
-The downloadable resume is `public/Bibek_Kumar_Sah.pdf`.
-<<<<<<< HEAD
-=======
-No resume file was present in the supplied materials or the reviewed public repositories, so the site does not offer a fabricated download. Add a verified PDF at `public/resume.pdf` and link it from the hero or contact section when one is available.
->>>>>>> 24b6454d (this is for testing portfolio)
-=======
->>>>>>> 7fd6dc2b (This is my portfolio)
-
-## Motion and accessibility
-
-GSAP and ScrollTrigger coordinate clipped section-heading reveals, portrait masks, and content transitions. Lenis is connected to the GSAP ticker on desktop. Small screens use native scrolling, and `prefers-reduced-motion` disables the animation setup. The page content remains server-rendered and readable without the animation script.
-=======
 [Search Console ownership verification](https://support.google.com/webmasters/answer/9008080) · [Google sitemap submission](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap#submit-your-sitemap-to-google)
->>>>>>> a4238c80 (updating SEO performance)
