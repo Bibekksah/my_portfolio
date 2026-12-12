@@ -11,6 +11,7 @@
     "build": "next build",
     "start": "next start",
 <<<<<<< HEAD
+<<<<<<< HEAD
     "lint": "eslint .",
     "build:cloudflare": "opennextjs-cloudflare build",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
@@ -23,6 +24,18 @@
   },
   "dependencies": {
 >>>>>>> 24b6454d (this is for testing portfolio)
+=======
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "build:cloudflare": "opennextjs-cloudflare build",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare deploy -- --keep-vars"
+  },
+  "dependencies": {
+    "@mdx-js/loader": "3.1.1",
+    "@mdx-js/react": "3.1.1",
+    "@next/mdx": "16.4.6",
+>>>>>>> a4238c80 (updating SEO performance)
     "gsap": "^3.14.2",
     "lenis": "^1.3.17",
     "lucide-react": "^0.468.0",
@@ -31,6 +44,8 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.20",
+    "@types/mdx": "2.0.14",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
@@ -38,10 +53,20 @@
     "eslint-config-next": "16.4.6",
     "sass": "^1.83.0",
 <<<<<<< HEAD
+<<<<<<< HEAD
     "typescript": "^5.7.0",
     "wrangler": "^4.169.1"
 =======
     "typescript": "^5.7.0"
 >>>>>>> 24b6454d (this is for testing portfolio)
+=======
+    "typescript": "^5.7.0",
+    "wrangler": "4.172.1"
+  },
+  "overrides": {
+    "@node-minify/terser": {
+      "terser": "5.51.4"
+    }
+>>>>>>> a4238c80 (updating SEO performance)
   }
 }

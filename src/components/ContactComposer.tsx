@@ -144,12 +144,17 @@ export function ContactComposer() {
     <div className="contact-form-wrap">
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 7fd6dc2b (This is my portfolio)
       <form className="contact-form" onSubmit={submitMessage} aria-busy={isSending}>
+=======
+      <noscript><p>To send a message without the form, <a className="inline-link" href={`mailto:${profile.links.email}`}>email me directly</a>.</p></noscript>
+      <form className="contact-form" action="/api/contact" method="post" onSubmit={submitMessage} aria-busy={isSending}>
+>>>>>>> a4238c80 (updating SEO performance)
         <div className="contact-form-heading">
           <span>OR SEND A NOTE</span>
-          <p>Your message is sent via Resend to my inbox; I’ll use your email to reply.</p>
+          <p>Your message is sent via Resend to my inbox. I’ll use your email to reply.</p>
         </div>
 <<<<<<< HEAD
 =======

@@ -135,10 +135,20 @@
 }
 
 @media (max-width: 900px) {
+  html {
+    --bottom-dock-offset: max(12px, env(safe-area-inset-bottom));
+    --bottom-dock-clearance: calc(60px + var(--bottom-dock-offset));
+    scroll-padding-bottom: var(--bottom-dock-clearance);
+  }
+
+  .site-footer {
+    padding-bottom: var(--bottom-dock-clearance);
+  }
+
   .site-header.side-nav {
     top: auto !important;
     right: auto !important;
-    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    bottom: var(--bottom-dock-offset) !important;
     left: 50% !important;
     width: max-content !important;
     max-width: calc(100vw - 20px);

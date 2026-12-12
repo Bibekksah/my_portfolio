@@ -1,0 +1,20 @@
+## Start with the unit of evaluation
+
+A word-image classifier receives a cropped image and chooses from its known labels. A prescription recognition system has more work to do. It has to locate the relevant text, separate medicine names from other regions, and carry uncertainty through to a review step.
+
+The prescription project’s experiment log reports **89.10% accuracy** and **88.65% weighted F1** for a ResNet-18 transfer-learning experiment. The test split contains 780 word images across 78 medicine classes. Those details define the question that the metrics answer.
+
+## Evaluate the review path separately
+
+The integration log records one full-prescription run with 36 OCR regions. It routed 27 to review and nine to non-medicine. None went directly to the medicine category. These are routing counts for a single image. Measuring pipeline performance needs labeled examples and separate checks for missed regions, inappropriate candidates and unnecessary review.
+
+A closed-set prediction is particularly easy to overinterpret. Given a crop containing something outside the training classes, a classifier can still choose one of the known labels. An explicit review path makes that uncertainty visible to someone examining the result.
+
+## What a follow-up experiment could measure
+
+1. Label the medicine and non-medicine regions in a separate set of prescription images.
+2. Record which regions OCR detects and which it misses.
+3. Measure candidate quality and review decisions independently so each stage has its own error counts.
+4. Record the dataset, split and thresholds alongside the results.
+
+The [prescription recognition case study](/projects/prescription-ai) documents the pipeline and benchmark boundaries. The [project experiment log](https://github.com/Bibekksah/Doctor-s_Handwritten_Prescription/blob/main/docs/EXPERIMENT_LOG.md) lists the reported runs.

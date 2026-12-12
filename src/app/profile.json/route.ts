@@ -1,5 +1,7 @@
 import { profile } from "@/data/profile";
 
+export const dynamic = "force-static";
+
 export function GET() {
   return Response.json({
     name: profile.name,
@@ -20,5 +22,5 @@ export function GET() {
     },
     additionalExperiments: profile.experiments,
     profiles: profile.links,
-  });
+  }, { headers: { "X-Robots-Tag": "noindex" } });
 }

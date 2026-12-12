@@ -1,0 +1,15 @@
+## Readings and operator actions
+
+The [factory monitoring dashboard](/projects/scada-factory-monitoring) displays temperature, pressure, power, and status for five simulated machines. Qt Charts provides a trend view, while the dashboard shows alarm states and exposes operator controls. Each part answers a different question: what has changed, what needs attention, and what action is available.
+
+## Give the data source a name
+
+The project combines simulated sensors, laptop hardware metrics, Android inputs, historical SQL data, and a Bluetooth source. A chart can make those readings look equivalent even when the sources update at different rates or represent different conditions.
+
+A useful interface test is to disconnect a source and inspect what the screen communicates. If a line stops moving, the operator needs to distinguish a stable reading from a feed that stopped updating. A source label and timestamp make that easier to check.
+
+## Test alarm transitions
+
+An alarm path has several boundaries worth exercising independently: crossing the threshold, playing a notification, acknowledging the event, and returning to a normal state. For a simulated shutdown rule, the machine status also needs to reflect the action taken. Replaying a known sequence of readings makes the behavior repeatable across runs.
+
+The [SCADA project repository](https://github.com/Bibekksah/SCADA_System) contains the desktop implementation. The dashboard is a simulation exercise and field commissioning is outside its documented scope.

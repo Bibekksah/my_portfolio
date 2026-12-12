@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 7fd6dc2b (This is my portfolio)
 // "use client";
@@ -377,124 +378,75 @@ export function Header() {
 =======
 =======
 >>>>>>> 7fd6dc2b (This is my portfolio)
+=======
+>>>>>>> a4238c80 (updating SEO performance)
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useSyncExternalStore, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Layers3, Moon, Route, Send, Sun, UserRound, Wrench } from "lucide-react";
+import { BookOpen, Layers3, Moon, Route, Send, Sun, UserRound } from "lucide-react";
 
 const links = [
-  {
-    href: "/#about",
-    label: "About",
-    section: "about",
-    icon: UserRound,
-  },
-  {
-    href: "/#work",
-    label: "Work",
-    section: "work",
-    icon: Layers3,
-  },
-  {
-    href: "/#skills",
-    label: "Toolkit",
-    section: "skills",
-    icon: Wrench,
-  },
-  {
-    href: "/#journey",
-    label: "Journey",
-    section: "journey",
-    icon: Route,
-  },
-];
+  { href: "/about", label: "About", icon: UserRound },
+  { href: "/projects", label: "Projects", icon: Layers3 },
+  { href: "/experience", label: "Experience", icon: Route },
+  { href: "/blog", label: "Research journal", icon: BookOpen },
+  { href: "/contact", label: "Contact", icon: Send },
+] as const;
 
 type Theme = "dark" | "light";
 
-export function Header() {
-  const [activeSection, setActiveSection] = useState("about");
-  const [theme, setTheme] = useState<Theme>("dark");
+const themeStorageKey = "portfolio-color-mode";
+const themeChangeEvent = "portfolio-theme-change";
+let currentTheme: Theme = "dark";
 
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(themeChangeEvent, onChange);
+
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(themeChangeEvent, onChange);
+  };
+}
+
+function getThemeSnapshot(): Theme {
+  try {
+    const savedTheme = window.localStorage.getItem(themeStorageKey);
+    currentTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+  } catch {
+    // Keep the in-memory theme when storage is unavailable.
+  }
+
+  return currentTheme;
+}
+
+function getServerThemeSnapshot(): Theme {
+  return "dark";
+}
+
+function updateThemeSnapshot(theme: Theme) {
+  currentTheme = theme;
+
+  try {
+    window.localStorage.setItem(themeStorageKey, theme);
+  } catch {
+    // Keep the selected theme for this visit if storage is unavailable.
+  }
+
+  window.dispatchEvent(new Event(themeChangeEvent));
+}
+
+export function Header() {
+  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
   const pathname = usePathname();
 
-  // ---------------------------------------
-  // THEME INITIALIZATION
-  // ---------------------------------------
-
   useEffect(() => {
-    try {
-      const savedTheme = window.localStorage.getItem(
-        "portfolio-color-mode"
-      );
-
-      const initialTheme: Theme =
-        savedTheme === "light" || savedTheme === "dark"
-          ? savedTheme
-          : "dark";
-
-      setTheme(initialTheme);
-
-      document.documentElement.dataset.theme = initialTheme;
-      document.documentElement.style.colorScheme = initialTheme;
-    } catch {
-      document.documentElement.dataset.theme = "dark";
-    }
-  }, []);
-
-  // ---------------------------------------
-  // ACTIVE SECTION DETECTION
-  // ---------------------------------------
-
-  useEffect(() => {
-    if (pathname !== "/") return;
-
-    const sections = ["about", "work", "skills", "journey", "contact"]
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null);
-
-    if (!sections.length) return;
-
-    let animationFrame: number | null = null;
-    const updateActiveSection = () => {
-      const activationLine = window.innerHeight * 0.36;
-      let nextSection = sections[0].id;
-
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top > activationLine) break;
-        nextSection = section.id;
-      }
-
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-        nextSection = sections[sections.length - 1].id;
-      }
-
-      setActiveSection((current) => current === nextSection ? current : nextSection);
-    };
-    const scheduleUpdate = () => {
-      if (animationFrame !== null) return;
-      animationFrame = window.requestAnimationFrame(() => {
-        animationFrame = null;
-        updateActiveSection();
-      });
-    };
-
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-    scheduleUpdate();
-
-    return () => {
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-      if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
-    };
-  }, [pathname]);
-
-  // ---------------------------------------
-  // THEME TRANSITION
-  // ---------------------------------------
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
 
   const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
     const nextTheme: Theme =
@@ -513,7 +465,7 @@ export function Header() {
     root.style.setProperty("--theme-y", `${originY}px`);
 
     const applyTheme = () => {
-      flushSync(() => setTheme(nextTheme));
+      flushSync(() => updateThemeSnapshot(nextTheme));
 
       root.dataset.theme = nextTheme;
       root.style.colorScheme = nextTheme;
@@ -538,45 +490,29 @@ export function Header() {
       applyTheme();
     }
 
-    try {
-      window.localStorage.setItem(
-        "portfolio-color-mode",
-        nextTheme
-      );
-    } catch {
-      // Theme remains active for this session.
-    }
   };
 
   return (
     <header className="site-header side-nav">
       <div className="header-inner side-nav__inner">
-        <Link className="wordmark" href="/" aria-label="Bibek Kumar Sah, home">
+        <Link className="wordmark" href="/" aria-label="b. Bibek Kumar Sah, home">
           <span className="wordmark-mark" aria-hidden="true">b.</span>
         </Link>
 
         <nav className="side-nav__links" aria-label="Main navigation">
-          {links.map(({ href, label, section, icon: Icon }) => (
+          {links.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
               href={href}
-              className={pathname === "/" && activeSection === section ? "active" : ""}
-              aria-current={pathname === "/" && activeSection === section ? "location" : undefined}
+              prefetch={false}
+              className={pathname === href || pathname.startsWith(`${href}/`) ? "active" : undefined}
+              aria-current={pathname === href ? "page" : undefined}
               aria-label={label}
               title={label}
             >
               <Icon size={18} aria-hidden="true" />
             </Link>
           ))}
-          <Link
-            href="/#contact"
-            className={pathname === "/" && activeSection === "contact" ? "active" : ""}
-            aria-current={pathname === "/" && activeSection === "contact" ? "location" : undefined}
-            aria-label="Contact"
-            title="Contact"
-          >
-            <Send size={18} aria-hidden="true" />
-          </Link>
         </nav>
 
         <button

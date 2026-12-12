@@ -4,6 +4,8 @@ export const profile = {
   education:
     "B.Tech in Computer Science and Engineering, specializing in Artificial Intelligence and Machine Learning",
   expectedGraduation: "2027",
+  college: "Sri Venkateswara College of Engineering and Technology (Autonomous), Chittoor",
+  xHandle: "@Bibek_Kumar_Sah",
   positioning:
     "Building intelligent systems. Learning through experimentation. Connecting through technology.",
   introduction:
@@ -37,7 +39,7 @@ export const profile = {
       weightedF1: "88.65%",
       samples: "780 held-out images",
       classes: "78 medicine classes",
-      caveat: "Dataset-specific word-image classification. This is not a measure of real-world or clinical reliability.",
+      caveat: "These figures describe word-image classification on this dataset. Real-world and clinical reliability require separate validation.",
       previousBaselines: "22.69% test accuracy for the baseline CNN and 19.23% for the improved CNN.",
     },
     integration: {
@@ -45,7 +47,7 @@ export const profile = {
       medicine: 0,
       review: 27,
       nonMedicine: 9,
-      note: "A logged integration run processed one full prescription image. The repository explicitly says this is not a whole-prescription accuracy benchmark.",
+      note: "The experiment log describes one full-prescription integration run. The counts describe routing decisions on that image.",
     },
     datasetSources: ["Doctor’s Handwritten Prescription BD", "Mendeley prescription dataset"],
     dataset: {
@@ -85,8 +87,12 @@ export const profile = {
     {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 7fd6dc2b (This is my portfolio)
+=======
+      slug: "scada-factory-monitoring",
+>>>>>>> a4238c80 (updating SEO performance)
       title: "SCADA Factory Monitoring",
       type: "Systems engineering · C++ / Qt6",
       description:
@@ -95,6 +101,7 @@ export const profile = {
       url: "https://github.com/Bibekksah/SCADA_System",
     },
     {
+      slug: "ai-citation-verification",
       title: "AI Citation Verification",
       type: "NLP · FastAPI prototype",
       description:
@@ -104,10 +111,14 @@ export const profile = {
     },
     {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 24b6454d (this is for testing portfolio)
 =======
 >>>>>>> 7fd6dc2b (This is my portfolio)
+=======
+      slug: "spam-email-classifier",
+>>>>>>> a4238c80 (updating SEO performance)
       title: "Spam Email Classifier",
       type: "NLP · Learning project",
       description:
@@ -116,6 +127,7 @@ export const profile = {
       url: "https://github.com/Bibekksah/Spam_email_find",
     },
     {
+      slug: "house-price-regression",
       title: "House Price Regression",
       type: "Machine learning · Learning project",
       description:

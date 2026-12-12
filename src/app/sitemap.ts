@@ -1,12 +1,17 @@
 import type { MetadataRoute } from "next";
-import { getSiteUrl } from "@/lib/site-url";
+import { journal, journalPage } from "@/data/journal";
+import { featuredProjectPage, projectCases, projectPage } from "@/data/projects";
+import { pages } from "@/lib/seo";
+import { siteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = getSiteUrl();
-  if (!siteUrl) return [];
+  const staticPages = [...Object.values(pages), featuredProjectPage, ...projectCases.map(projectPage)];
 
   return [
-    { url: siteUrl.href, changeFrequency: "monthly", priority: 1 },
-    { url: new URL("/projects/prescription-ai", siteUrl).href, changeFrequency: "monthly", priority: 0.8 },
+    ...staticPages.map(({ path }) => ({ url: siteUrl(path) })),
+    ...journal.map((entry) => ({
+      url: siteUrl(journalPage(entry).path),
+      lastModified: entry.modified ?? entry.published,
+    })),
   ];
 }

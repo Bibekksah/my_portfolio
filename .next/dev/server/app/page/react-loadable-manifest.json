@@ -1,1 +1,16 @@
-{}
+{
+  "[project]/src/components/AnimationOrchestrator.tsx [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/src/components/AnimationOrchestrator.tsx [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/node_modules_lenis_dist_lenis_mjs_0yfg323-smxjl._.js",
+      "static/chunks/node_modules_gsap_1zwqb07tsr0xw._.js",
+      "static/chunks/src_components_AnimationOrchestrator_tsx_1bsrlx8p57918._.js"
+    ]
+  },
+  "[project]/src/components/ParticleBackground.tsx [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/src/components/ParticleBackground.tsx [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/src_components_ParticleBackground_tsx_1pi4un4sy5dqj._.js"
+    ]
+  }
+}

@@ -167,6 +167,8 @@ const profile = {
     title: "AI/ML Engineer · Computer Science & Engineering student",
     education: "B.Tech in Computer Science and Engineering, specializing in Artificial Intelligence and Machine Learning",
     expectedGraduation: "2027",
+    college: "Sri Venkateswara College of Engineering and Technology (Autonomous), Chittoor",
+    xHandle: "@Bibek_Kumar_Sah",
     positioning: "Building intelligent systems. Learning through experimentation. Connecting through technology.",
     introduction: "I’m a computer science student focused on AI and machine learning. I learn by turning ideas into working software, then testing and improving what I build.",
     about: "I’m studying Computer Science and Engineering with a focus on Artificial Intelligence and Machine Learning. I’m drawn to the point where software and intelligent systems meet: taking an idea, making it run, and learning from what happens. My current academic work explores how OCR and machine learning can help interpret handwritten medicine names. It has made the hard parts of applied AI tangible: messy inputs, limited data, uncertain predictions, and the need to validate every step.",
@@ -200,7 +202,7 @@ const profile = {
             weightedF1: "88.65%",
             samples: "780 held-out images",
             classes: "78 medicine classes",
-            caveat: "Dataset-specific word-image classification. This is not a measure of real-world or clinical reliability.",
+            caveat: "These figures describe word-image classification on this dataset. Real-world and clinical reliability require separate validation.",
             previousBaselines: "22.69% test accuracy for the baseline CNN and 19.23% for the improved CNN."
         },
         integration: {
@@ -208,7 +210,7 @@ const profile = {
             medicine: 0,
             review: 27,
             nonMedicine: 9,
-            note: "A logged integration run processed one full prescription image. The repository explicitly says this is not a whole-prescription accuracy benchmark."
+            note: "The experiment log describes one full-prescription integration run. The counts describe routing decisions on that image."
         },
         datasetSources: [
             "Doctor’s Handwritten Prescription BD",
@@ -248,6 +250,7 @@ const profile = {
     },
     experiments: [
         {
+            slug: "scada-factory-monitoring",
             title: "SCADA Factory Monitoring",
             type: "Systems engineering · C++ / Qt6",
             description: "A desktop monitoring project for simulated factory machines, with live charts, alarm states, and SQLite-backed operator access.",
@@ -261,6 +264,7 @@ const profile = {
             url: "https://github.com/Bibekksah/SCADA_System"
         },
         {
+            slug: "ai-citation-verification",
             title: "AI Citation Verification",
             type: "NLP · FastAPI prototype",
             description: "A modular prototype that checks citation links and surfaces evidence signals for claims in AI-generated text.",
@@ -273,6 +277,7 @@ const profile = {
             url: "https://github.com/Bibekksah"
         },
         {
+            slug: "spam-email-classifier",
             title: "Spam Email Classifier",
             type: "NLP · Learning project",
             description: "A text-classification experiment using tokenization, stop-word removal, stemming, and TF-IDF, with comparisons across four scikit-learn classifiers and a command-line prediction flow.",
@@ -285,6 +290,7 @@ const profile = {
             url: "https://github.com/Bibekksah/Spam_email_find"
         },
         {
+            slug: "house-price-regression",
             title: "House Price Regression",
             type: "Machine learning · Learning project",
             description: "A linear-regression exercise using generated house-price data, preprocessing and feature scaling, train/test evaluation, and visualization of predictions and errors.",

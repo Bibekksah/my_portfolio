@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "my-portfolio",
   "main": ".open-next/worker.js",
@@ -21,3 +22,19 @@
     "binding": "IMAGES"
   }
 }
+=======
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "my-portfolio",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-30",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "my-portfolio" }
+  ],
+  "images": { "binding": "IMAGES" }
+}
+>>>>>>> a4238c80 (updating SEO performance)

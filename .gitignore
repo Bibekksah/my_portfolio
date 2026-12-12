@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+<<<<<<< HEAD
+=======
+!.env.example
+>>>>>>> a4238c80 (updating SEO performance)
 
 # vercel
 .vercel
@@ -43,4 +47,8 @@ next-env.d.ts
 # Cloudflare
 .open-next/
 .wrangler/
+<<<<<<< HEAD
 .dev.vars
+=======
+.dev.vars*
+>>>>>>> a4238c80 (updating SEO performance)

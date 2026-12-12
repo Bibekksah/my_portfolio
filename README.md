@@ -1,55 +1,55 @@
-# Bibek Kumar Sah — Portfolio
+# Bibek Kumar Sah Portfolio
 
-A responsive Next.js portfolio with a “Monochrome Noir — Cinematic Engineering” visual system, editorial monochrome portraits, a research-focused AI/ML case study, and profile metadata for search and LLM crawlers.
+A Next.js portfolio for [bibekkumarsah0.com.np](https://bibekkumarsah0.com.np). The site uses the Monochrome Noir design system, SCSS, GSAP, and Lenis. It runs on Cloudflare Workers through OpenNext.
 
-## Run locally
+## Local development
 
-Requires Node.js 20.9 or newer.
+Use Node.js 22.12 or newer for Wrangler.
 
-```bash
-npm install
+```sh
+npm ci
 npm run dev
-```
-
-Open `http://localhost:3000`.
-
-## Build and checks
-
-```bash
 npm run lint
-npx tsc --noEmit
+npm run typecheck
 npm run build
-npm start
 ```
 
-## Update portfolio information
+Visit [localhost:3000](http://localhost:3000). Run `npm start` to serve the Next.js production build locally.
 
-- Edit personal information, profiles, projects, skills, and copy in `src/data/profile.ts`.
-- The home page is `src/app/page.tsx`.
-- The prescription project case study is `src/app/projects/prescription-ai/page.tsx`.
-- Design tokens and responsive styles are in `src/styles/_tokens.scss` and `src/app/globals.scss`.
-- The optimized portrait asset is `public/images/bibek-kumar-sah.webp`.
+## Content
 
-## Before deployment
+- Update shared biography, projects, and profiles in `src/data/profile.ts`. The original résumé is `public/Bibek_Kumar_Sah.pdf`.
+- Add a case study in `src/data/projects.ts`. The projects index, static project route, and sitemap read that collection. Include the repository and demo URLs when you have a public project link to share.
+- Add a journal entry as an MDX file under `src/content/journal/`. Import it in `src/data/journal.ts` and register a unique URL slug, title, description, and publication date in `YYYY-MM-DD` format. Add an optional `modified` date when you revise an article. Start the MDX body with level-two headings. The article template provides the H1, byline, and publication date. The journal index and sitemap update from the same registry.
+- Declare new top-level pages in `src/lib/seo.ts` so the sitemap and metadata use the same URLs. Link to those pages from relevant portfolio content.
 
-Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin, for example `https://portfolio.example.com`. This value supplies canonical metadata and the absolute URLs in `sitemap.xml` and `robots.txt`. Without it, the site still runs, but the sitemap contains no URLs and canonical metadata is omitted.
+## Cloudflare Workers
 
-The contact form opens a prefilled message in the visitor’s email app; it does not send or store form data on a server. The email address comes from the public GitHub profile README.
+1. Check that `wrangler.jsonc` points at the existing `my-portfolio` Worker and the Cloudflare dashboard routes the production domain to it.
+2. If you use Workers Builds, configure `NEXT_PUBLIC_SITE_URL` and `GOOGLE_SITE_VERIFICATION` under **Build variables and secrets** when needed. The production URL is the default when the site URL variable is absent or invalid. Preview builds can use the same production canonical origin.
+3. Set `RESEND_API_KEY` as a Worker secret and `CONTACT_FROM_EMAIL` as a Worker variable with a verified Resend sender. The contact API sends through Resend. The site also links directly to the public email address.
+4. Run `npm run preview` to build and test on the local Workers runtime. For a manual deployment, run `npm run build:cloudflare` and then `npm run deploy`. For a Workers Builds deployment, use those as the build and deploy commands.
+5. Verify the production homepage, a project, a journal article, `/sitemap.xml` and `/robots.txt` after publishing. Check that Cloudflare serves the current documents and permits Googlebot to fetch them.
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
 >>>>>>> 7fd6dc2b (This is my portfolio)
 The contact form sends messages through Resend’s server-side API to the address in `src/data/profile.ts`. The visitor’s email is set as the reply-to address. The portfolio app does not store submitted messages.
+=======
+Portrait variants and the social card are shipped as static assets. Google Fonts are self-hosted in the Next.js build output.
+>>>>>>> a4238c80 (updating SEO performance)
 
-To enable delivery:
+[Cloudflare OpenNext setup](https://developers.cloudflare.com/workers/framework-guides/web-apps/opennext/) · [OpenNext environment variables](https://opennext.js.org/cloudflare/howtos/env-vars)
 
-1. Create a Resend API key and verify a sender domain/address with Resend.
-2. Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL`.
-3. Add both variables as server-side environment variables in the production hosting dashboard. Never expose the API key with a `NEXT_PUBLIC_` prefix or commit it to source control.
+## Google Search Console
 
-Until these variables are configured, the form displays an error and visitors can use the direct email link.
+1. Add a **Domain** property for `bibekkumarsah0.com.np`. Copy the TXT record from Search Console into Cloudflare DNS and select **Verify**.
+2. To verify with an HTML tag, add a **URL-prefix** property for `https://bibekkumarsah0.com.np/`. Set `GOOGLE_SITE_VERIFICATION` to the tag’s content value in the build environment, rebuild and deploy, then select **Verify**.
+3. Submit `https://bibekkumarsah0.com.np/sitemap.xml` under **Sitemaps**. Use **URL Inspection** to test the homepage and request indexing. Inspect an example case study and article to check that Google can fetch them and sees the intended canonical URL.
 
+<<<<<<< HEAD
 The downloadable resume is `public/Bibek_Kumar_Sah.pdf`.
 <<<<<<< HEAD
 =======
@@ -61,3 +61,6 @@ No resume file was present in the supplied materials or the reviewed public repo
 ## Motion and accessibility
 
 GSAP and ScrollTrigger coordinate clipped section-heading reveals, portrait masks, and content transitions. Lenis is connected to the GSAP ticker on desktop. Small screens use native scrolling, and `prefers-reduced-motion` disables the animation setup. The page content remains server-rendered and readable without the animation script.
+=======
+[Search Console ownership verification](https://support.google.com/webmasters/answer/9008080) · [Google sitemap submission](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap#submit-your-sitemap-to-google)
+>>>>>>> a4238c80 (updating SEO performance)

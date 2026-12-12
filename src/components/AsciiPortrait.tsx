@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 7fd6dc2b (This is my portfolio)
 // "use client";
@@ -342,13 +343,17 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+=======
+"use client";
 
-type AsciiPortraitProps = {
-  alt: string;
-  sizes: string;
-  priority?: boolean;
-};
+import { useEffect, useRef } from "react";
+import type { animateAsciiPortrait, PortraitPointer } from "./animate-ascii-portrait";
+>>>>>>> a4238c80 (updating SEO performance)
 
+const imagePath = "/images/bibek-kumar-sah";
+const portraitSizes = "(max-width: 480px) 132px, (max-width: 760px) 145px, (max-width: 900px) 39vw, 430px";
+
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 const CHARACTER_RAMP = " .,:;irsXA253hMHGS#9B&@";
@@ -366,6 +371,9 @@ export function AsciiPortrait({
   sizes,
   priority = false,
 }: AsciiPortraitProps) {
+=======
+export function AsciiPortrait({ alt }: { alt: string }) {
+>>>>>>> a4238c80 (updating SEO performance)
   const wrapperRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -401,6 +409,7 @@ export function AsciiPortrait({
     const wrapper = wrapperRef.current;
     const image = imageRef.current;
     const canvas = canvasRef.current;
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -489,326 +498,48 @@ export function AsciiPortrait({
 <<<<<<< HEAD
     let frameId = 0;
     let initialized = false;
+=======
+    if (!wrapper || !image || !canvas) return;
+
+    const frame = wrapper.closest<HTMLElement>(".portrait-frame") ?? wrapper;
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    let effect: ReturnType<typeof animateAsciiPortrait>;
+    let pointer: PortraitPointer | undefined;
+    let loading = false;
+    let unavailable = false;
+>>>>>>> a4238c80 (updating SEO performance)
     let disposed = false;
-    let preparing = false;
 
-    // ---------------------------------------
-    // ANIMATION SCHEDULER
-    // ---------------------------------------
-
-    const scheduleRender = () => {
-      if (!frameId && !disposed) {
-        frameId = requestAnimationFrame(render);
-      }
-    };
-
-    // ---------------------------------------
-    // MAIN RENDER LOOP
-    // ---------------------------------------
-
-    const render = () => {
-      frameId = 0;
-
-      if (!initialized || disposed) return;
-
-      // Smooth hover transition.
-      hoverProgress +=
-        (targetHoverProgress - hoverProgress) * 0.085;
-
-      // Smooth scroll transition.
-      scrollProgress +=
-        (targetScrollProgress - scrollProgress) * 0.085;
-
-      if (
-        Math.abs(targetHoverProgress - hoverProgress) < 0.001
-      ) {
-        hoverProgress = targetHoverProgress;
-      }
-
-      if (
-        Math.abs(targetScrollProgress - scrollProgress) < 0.001
-      ) {
-        scrollProgress = targetScrollProgress;
-      }
-
-      // Combine both interaction states.
-      const combinedProgress = clamp(
-        1 - (1 - hoverProgress) * (1 - scrollProgress),
-        0,
-        1
-      );
-
-      const easedProgress = smoothStep(combinedProgress);
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Draw the complete ASCII portrait.
-      if (easedProgress > 0.001) {
-        ctx.save();
-
-        ctx.globalAlpha = easedProgress;
-
-        ctx.drawImage(
-          asciiCanvas,
-          0,
-          0,
-          canvas.width,
-          canvas.height
-        );
-
-        ctx.restore();
-      }
-
-      // Keep animating until both transitions finish.
-      const hoverMoving =
-        Math.abs(targetHoverProgress - hoverProgress) > 0.001;
-
-      const scrollMoving =
-        Math.abs(targetScrollProgress - scrollProgress) > 0.001;
-
-      if (hoverMoving || scrollMoving) {
-        scheduleRender();
-      }
-    };
-
-    // ---------------------------------------
-    // DRAW IMAGE WITHOUT DISTORTION
-    // ---------------------------------------
-
-    const drawCover = (
-      context: CanvasRenderingContext2D,
-      source: HTMLImageElement,
-      canvasWidth: number,
-      canvasHeight: number
-    ) => {
-      const scale = Math.max(
-        canvasWidth / source.naturalWidth,
-        canvasHeight / source.naturalHeight
-      );
-
-      const drawWidth = source.naturalWidth * scale;
-      const drawHeight = source.naturalHeight * scale;
-
-      const x = (canvasWidth - drawWidth) / 2;
-      const y = (canvasHeight - drawHeight) * 0.38;
-
-      context.clearRect(0, 0, canvasWidth, canvasHeight);
-
-      context.drawImage(
-        source,
-        x,
-        y,
-        drawWidth,
-        drawHeight
-      );
-    };
-
-    // ---------------------------------------
-    // GENERATE ASCII PORTRAIT
-    // ---------------------------------------
-
-    const preparePortrait = async () => {
-      if (preparing || disposed) return;
-
-      if (!image.complete || !image.naturalWidth) return;
-
-      preparing = true;
+    const start = async () => {
+      if (!motion.matches || effect || loading || unavailable || (!pointer && window.scrollY === 0)) return;
+      loading = true;
 
       try {
-        await image.decode();
-
-        if (disposed) return;
-
-        const bounds = wrapper.getBoundingClientRect();
-
-        if (!bounds.width || !bounds.height) return;
-
-        width = bounds.width;
-        height = bounds.height;
-
-        pixelRatio = Math.min(
-          window.devicePixelRatio || 1,
-          1.5
-        );
-
-        const canvasWidth = Math.max(
-          1,
-          Math.round(width * pixelRatio)
-        );
-
-        const canvasHeight = Math.max(
-          1,
-          Math.round(height * pixelRatio)
-        );
-
-        // Set canvas dimensions.
-        canvas.width = canvasWidth;
-        canvas.height = canvasHeight;
-
-        sourceCanvas.width = canvasWidth;
-        sourceCanvas.height = canvasHeight;
-
-        asciiCanvas.width = canvasWidth;
-        asciiCanvas.height = canvasHeight;
-
-        // Draw original photograph.
-        drawCover(
-          sourceCtx,
-          image,
-          canvasWidth,
-          canvasHeight
-        );
-
-        const imageData = sourceCtx.getImageData(
-          0,
-          0,
-          canvasWidth,
-          canvasHeight
-        );
-
-        const pixels = imageData.data;
-
-        // Convert photograph to grayscale.
-        for (let i = 0; i < pixels.length; i += 4) {
-          const r = pixels[i];
-          const g = pixels[i + 1];
-          const b = pixels[i + 2];
-
-          const brightness =
-            r * 0.2126 +
-            g * 0.7152 +
-            b * 0.0722;
-
-          const adjusted = clamp(
-            (brightness - 128) * 1.2 + 128,
-            0,
-            255
-          );
-
-          pixels[i] = adjusted;
-          pixels[i + 1] = adjusted;
-          pixels[i + 2] = adjusted;
-          pixels[i + 3] = 255;
+        const { animateAsciiPortrait } = await import("./animate-ascii-portrait");
+        if (!disposed && motion.matches && (pointer || window.scrollY > 0)) {
+          effect = animateAsciiPortrait(wrapper, image, canvas);
+          effect?.setPointer(pointer);
+          unavailable = !effect;
         }
-
-        sourceCtx.putImageData(imageData, 0, 0);
-
-        // -----------------------------------
-        // ASCII CANVAS
-        // -----------------------------------
-
-        asciiCtx.clearRect(
-          0,
-          0,
-          canvasWidth,
-          canvasHeight
-        );
-
-        // Deep black background.
-        asciiCtx.fillStyle = "#050505";
-
-        asciiCtx.fillRect(
-          0,
-          0,
-          canvasWidth,
-          canvasHeight
-        );
-
-        // Character density.
-        const cellWidth =
-          (width < 480 ? 4.2 : 5.8) * pixelRatio;
-
-        const cellHeight =
-          (width < 480 ? 6.4 : 8.5) * pixelRatio;
-
-        const monoFont =
-          getComputedStyle(wrapper)
-            .getPropertyValue("--font-mono")
-            .trim() || "monospace";
-
-        asciiCtx.font =
-          `${cellHeight}px ${monoFont}, monospace`;
-
-        asciiCtx.textBaseline = "top";
-
-        // Generate characters across the entire image.
-        for (
-          let y = 0;
-          y < canvasHeight;
-          y += cellHeight
-        ) {
-          for (
-            let x = 0;
-            x < canvasWidth;
-            x += cellWidth
-          ) {
-            const sampleX = Math.min(
-              canvasWidth - 1,
-              Math.floor(x + cellWidth / 2)
-            );
-
-            const sampleY = Math.min(
-              canvasHeight - 1,
-              Math.floor(y + cellHeight / 2)
-            );
-
-            const index =
-              (sampleY * canvasWidth + sampleX) * 4;
-
-            const brightness = pixels[index];
-
-            const characterIndex = Math.round(
-              (brightness / 255) *
-                (CHARACTER_RAMP.length - 1)
-            );
-
-            const character =
-              CHARACTER_RAMP[characterIndex];
-
-            if (brightness < 12 || character === " ") {
-              continue;
-            }
-
-            // Ice white and slate grey palette.
-            if (brightness > 205) {
-              asciiCtx.fillStyle = "#f5f5f5";
-            } else if (brightness > 125) {
-              asciiCtx.fillStyle = "#c5c2bb";
-            } else {
-              asciiCtx.fillStyle = "#858a91";
-            }
-
-            asciiCtx.fillText(character, x, y);
-          }
-        }
-
-        initialized = true;
-        scheduleRender();
-      } catch (error) {
-        console.error(
-          "Unable to generate ASCII portrait:",
-          error
-        );
+      } catch {
+        unavailable = true;
       } finally {
-        preparing = false;
+        loading = false;
       }
     };
 
-    // ---------------------------------------
-    // HOVER INTERACTION
-    // ---------------------------------------
-
-    const onPointerEnter = (event: PointerEvent) => {
+    const onScroll = () => { void start(); };
+    const onPointer = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
-
-      targetHoverProgress = 1;
-      scheduleRender();
+      pointer = { x: event.clientX, y: event.clientY };
+      if (effect) effect.setPointer(pointer);
+      else void start();
     };
-
-    const onPointerLeave = () => {
-      targetHoverProgress = 0;
-      scheduleRender();
+    const clearPointer = () => {
+      pointer = undefined;
+      effect?.setPointer(undefined);
     };
+<<<<<<< HEAD
 
     // ---------------------------------------
     // SCROLL INTERACTION
@@ -1210,31 +941,27 @@ export function AsciiPortrait({
       if (!disposed) {
         initialized = false;
         void preparePortrait();
+=======
+    const onMotionChange = () => {
+      if (motion.matches) void start();
+      else {
+        effect?.dispose();
+        effect = undefined;
+>>>>>>> a4238c80 (updating SEO performance)
       }
-    });
+    };
 
-    // ---------------------------------------
-    // EVENT LISTENERS
-    // ---------------------------------------
-
-    wrapper.addEventListener(
-      "pointerenter",
-      onPointerEnter,
-      { passive: true }
-    );
-
-    wrapper.addEventListener(
-      "pointerleave",
-      onPointerLeave,
-      { passive: true }
-    );
-
-    // ---------------------------------------
-    // CLEANUP
-    // ---------------------------------------
+    frame.addEventListener("pointerenter", onPointer, { passive: true });
+    frame.addEventListener("pointermove", onPointer, { passive: true });
+    frame.addEventListener("pointerleave", clearPointer);
+    frame.addEventListener("pointercancel", clearPointer);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    motion.addEventListener("change", onMotionChange);
+    void start();
 
     return () => {
       disposed = true;
+<<<<<<< HEAD
 
       if (frameId) {
         cancelAnimationFrame(frameId);
@@ -1363,10 +1090,20 @@ export function AsciiPortrait({
       canvas.width = 0;
       canvas.height = 0;
 >>>>>>> 7fd6dc2b (This is my portfolio)
+=======
+      effect?.dispose();
+      frame.removeEventListener("pointerenter", onPointer);
+      frame.removeEventListener("pointermove", onPointer);
+      frame.removeEventListener("pointerleave", clearPointer);
+      frame.removeEventListener("pointercancel", clearPointer);
+      window.removeEventListener("scroll", onScroll);
+      motion.removeEventListener("change", onMotionChange);
+>>>>>>> a4238c80 (updating SEO performance)
     };
   }, []);
 
   return (
+<<<<<<< HEAD
     <div
       ref={wrapperRef}
 <<<<<<< HEAD
@@ -1387,10 +1124,21 @@ export function AsciiPortrait({
 >>>>>>> 7fd6dc2b (This is my portfolio)
     >
       <Image
+=======
+    <div ref={wrapperRef} className="ascii-portrait">
+      {/* The portrait has static Worker-friendly WebP variants and native responsive sources. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+>>>>>>> a4238c80 (updating SEO performance)
         ref={imageRef}
         className="hero-portrait"
-        src="/images/bibek-kumar-sah.webp"
+        src={`${imagePath}-480.webp`}
+        srcSet={`${imagePath}-240.webp 240w, ${imagePath}-480.webp 480w, ${imagePath}-960.webp 960w`}
+        sizes={portraitSizes}
+        width={480}
+        height={640}
         alt={alt}
+<<<<<<< HEAD
         fill
         priority={priority}
         sizes={sizes}
@@ -1406,6 +1154,11 @@ export function AsciiPortrait({
         aria-hidden="true"
       />
 <<<<<<< HEAD
+=======
+        fetchPriority="high"
+      />
+      <canvas ref={canvasRef} className="ascii-portrait-canvas" aria-hidden="true" />
+>>>>>>> a4238c80 (updating SEO performance)
     </div>
   );
 }

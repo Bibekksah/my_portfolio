@@ -16,6 +16,10 @@ import { ContactComposer } from "@/components/ContactComposer";
 import { AsciiPortrait } from "@/components/AsciiPortrait";
 import { SectionHeading } from "@/components/SectionHeading";
 import { profile } from "@/data/profile";
+import { JsonLd } from "@/components/JsonLd";
+import { homepageSchema, pageMetadata, pages, portrait } from "@/lib/seo";
+
+export const metadata = pageMetadata(pages.home);
 
 const approach = [
 <<<<<<< HEAD
@@ -40,11 +44,16 @@ const approach = [
 export default function HomePage() {
   return (
     <main id="main">
+      <JsonLd data={homepageSchema()} />
       <section className="hero page-shell" id="home" aria-labelledby="hero-title" data-particle-scene="hero">
         <div className="hero-copy" data-reveal>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
           <div className="hero-prelude" aria-label="Bibek Kumar Sah">
+=======
+          <div className="hero-prelude">
+>>>>>>> a4238c80 (updating SEO performance)
             <span className="hero-monogram" aria-hidden="true">b.</span>
 =======
           <div className="hero-prelude" aria-label="Bibek Kumar Sah, profile 01">
@@ -57,11 +66,12 @@ export default function HomePage() {
             <span className="hero-rule" aria-hidden="true" />
             <span className="hero-kicker"><span className="signal-dot" /> AI/ML ENGINEERING · CSE ’27</span>
           </div>
-          <h1 id="hero-title">
-            <span className="hero-title-line"><span>Building intelligent systems<span className="accent-mark">.</span></span></span>
-            <span className="hero-title-line"><span><em>Learning by building.</em></span></span>
-          </h1>
-          <p className="hero-intro">I’m <strong>Bibek Kumar Sah</strong> — a computer science student exploring machine learning, computer vision, and the engineering behind useful AI.</p>
+          <h1 id="hero-title">{profile.name}</h1>
+          <p className="hero-tagline">
+            <span>Building intelligent systems<span className="accent-mark">.</span></span>
+            <em>Learning by building.</em>
+          </p>
+          <p className="hero-intro">{profile.introduction}</p>
           <div className="hero-actions">
             <Link className="button button-primary" href="#work">Explore my work <ArrowRight size={17} aria-hidden="true" /></Link>
             <Link className="button button-quiet" href="#contact">Start a conversation <ArrowUpRight size={16} aria-hidden="true" /></Link>
@@ -95,6 +105,7 @@ export default function HomePage() {
 =======
 >>>>>>> 7fd6dc2b (This is my portfolio)
           <div className="portrait-frame">
+<<<<<<< HEAD
             <AsciiPortrait
               alt="Bibek Kumar Sah, wearing glasses and a dark shirt"
               priority
@@ -103,6 +114,9 @@ export default function HomePage() {
 <<<<<<< HEAD
 <<<<<<< HEAD
             {/* <div className="portrait-shade" /> */}
+=======
+            <AsciiPortrait alt={portrait.alt} />
+>>>>>>> a4238c80 (updating SEO performance)
             <div className="portrait-shine" />
 =======
             <div className="portrait-shade" />
@@ -148,6 +162,7 @@ export default function HomePage() {
             <h3>I’m building my foundations in intelligent software.</h3>
             <p>{profile.about}</p>
             <p>{profile.philosophy}</p>
+            <Link className="case-return" href={pages.about.path}>Read my biography <ArrowRight size={15} aria-hidden="true" /></Link>
           </div>
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -182,7 +197,10 @@ export default function HomePage() {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
       <a className="scroll-cue" href="#work"></a>
+=======
+>>>>>>> a4238c80 (updating SEO performance)
       <section className="section work-section page-shell" id="work" aria-labelledby="work-title" data-particle-scene="projects">
         <SectionHeading
           id="work-title"
@@ -208,6 +226,7 @@ export default function HomePage() {
         <div className="experiments-grid" aria-label="More projects and experiments">
           {profile.experiments.map((experiment) => (
             <article className="experiment-card" key={experiment.title} data-reveal>
+<<<<<<< HEAD
               <div className="experiment-top"><span>PROJECT NOTE</span><a href={experiment.url} target="_blank" rel="noreferrer" aria-label={`View ${experiment.title} on GitHub`}><Github size={16} aria-hidden="true" /></a></div>
 =======
         <div className="experiments-grid" aria-label="Other machine learning experiments">
@@ -221,8 +240,18 @@ export default function HomePage() {
             <article className="experiment-card" key={experiment.title} data-reveal>
               <div className="experiment-top"><span>PROJECT NOTE</span><a href={experiment.url} target="_blank" rel="noreferrer" aria-label={`View ${experiment.title} on GitHub`}><Github size={16} aria-hidden="true" /></a></div>
 >>>>>>> 7fd6dc2b (This is my portfolio)
+=======
+              <div className="experiment-top">
+                <span>PROJECT NOTE</span>
+                {experiment.url !== profile.links.github && (
+                  <a href={experiment.url} target="_blank" rel="noreferrer" aria-label={`View ${experiment.title} on GitHub`}>
+                    <Github size={16} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+>>>>>>> a4238c80 (updating SEO performance)
               <p className="eyebrow">{experiment.type}</p>
-              <h3>{experiment.title}</h3>
+              <h3><Link href={`/projects/${experiment.slug}`} prefetch={false}>{experiment.title}</Link></h3>
               <p className="experiment-description">{experiment.description}</p>
               <div className="project-tags">{experiment.stack.map((item) => <span key={item}>{item}</span>)}</div>
             </article>
@@ -230,8 +259,8 @@ export default function HomePage() {
         </div>
         <div className="more-work-note" data-reveal>
           <span>MORE CODE &amp; EXPERIMENTS</span>
-          <p>See my public repositories for smaller programming work and ongoing exploration.</p>
-          <a href={profile.links.github} target="_blank" rel="noreferrer">Browse GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <p>Read more about how the projects work and what each one can demonstrate.</p>
+          <Link href={pages.projects.path}>Browse all projects <ArrowRight size={15} aria-hidden="true" /></Link>
         </div>
       </section>
 
@@ -329,6 +358,7 @@ export default function HomePage() {
             <span className="journey-kind">ONGOING</span>
           </article>
         </div>
+        <Link className="case-return" href={pages.experience.path}>Education and experience <ArrowRight size={15} aria-hidden="true" /></Link>
       </section>
 
       <section className="section focus-section" id="focus" aria-labelledby="focus-title" data-particle-scene="quiet">
@@ -336,7 +366,11 @@ export default function HomePage() {
           <div>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             <SectionHeading id="focus-title" eyebrow="What’s next" title="Keep exploring. Build with care." description="These are learning directions and ambitions—not completed credentials or claims." />
+=======
+            <SectionHeading id="focus-title" eyebrow="What’s next" title="Keep exploring. Build with care." description="Topics I want to explore through future projects." />
+>>>>>>> a4238c80 (updating SEO performance)
           </div>
           <div className="focus-list">
             {profile.focus.map((item) => (
