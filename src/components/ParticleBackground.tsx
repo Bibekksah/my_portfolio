@@ -41,10 +41,6 @@ export function ParticleBackground() {
     let pointerActive = false;
     let frameId = 0;
     let previousFrame = 0;
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 7fd6dc2b (This is my portfolio)
     let particleColor = "197, 255, 108";
     let highlightColor = "242, 244, 237";
     const frameInterval = window.innerWidth < 700 ? 42 : 34;
@@ -56,13 +52,6 @@ export function ParticleBackground() {
     };
     updateColors();
 
-<<<<<<< HEAD
-=======
-    const frameInterval = window.innerWidth < 700 ? 42 : 34;
-
->>>>>>> 24b6454d (this is for testing portfolio)
-=======
->>>>>>> 7fd6dc2b (This is my portfolio)
     const draw = (time: number) => {
       frameId = 0;
       if (document.visibilityState === "hidden") return;
@@ -149,15 +138,7 @@ export function ParticleBackground() {
               context.moveTo(particle.x, particle.y);
               context.lineTo(neighbor.x, neighbor.y);
               context.lineWidth = 0.45 + Math.min(particle.z, neighbor.z) * 0.38;
-<<<<<<< HEAD
-<<<<<<< HEAD
               context.strokeStyle = `rgba(${particleColor}, ${alpha})`;
-=======
-              context.strokeStyle = `rgba(197, 194, 187, ${alpha})`;
->>>>>>> 24b6454d (this is for testing portfolio)
-=======
-              context.strokeStyle = `rgba(${particleColor}, ${alpha})`;
->>>>>>> 7fd6dc2b (This is my portfolio)
               context.stroke();
             }
           }
@@ -171,18 +152,8 @@ export function ParticleBackground() {
         context.beginPath();
         context.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
         context.fillStyle = brightPoint
-<<<<<<< HEAD
-<<<<<<< HEAD
           ? `rgba(${highlightColor}, ${(0.28 + particle.z * 0.55) * sceneOpacity})`
           : `rgba(${particleColor}, ${(0.14 + particle.z * 0.38) * sceneOpacity})`;
-=======
-          ? `rgba(245, 245, 245, ${(0.28 + particle.z * 0.55) * sceneOpacity})`
-          : `rgba(197, 194, 187, ${(0.14 + particle.z * 0.38) * sceneOpacity})`;
->>>>>>> 24b6454d (this is for testing portfolio)
-=======
-          ? `rgba(${highlightColor}, ${(0.28 + particle.z * 0.55) * sceneOpacity})`
-          : `rgba(${particleColor}, ${(0.14 + particle.z * 0.38) * sceneOpacity})`;
->>>>>>> 7fd6dc2b (This is my portfolio)
         context.fill();
       }
 
@@ -237,10 +208,6 @@ export function ParticleBackground() {
       }
     };
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 7fd6dc2b (This is my portfolio)
     const themeObserver = new MutationObserver(() => {
       updateColors();
       previousFrame = 0;
@@ -248,11 +215,6 @@ export function ParticleBackground() {
     });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-<<<<<<< HEAD
-=======
->>>>>>> 24b6454d (this is for testing portfolio)
-=======
->>>>>>> 7fd6dc2b (This is my portfolio)
     const sectionObserver = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
       const nextScene = visible[0]?.target.getAttribute("data-particle-scene") as ParticleScene | null;
@@ -272,14 +234,7 @@ export function ParticleBackground() {
     return () => {
       if (frameId) window.cancelAnimationFrame(frameId);
       sectionObserver.disconnect();
-<<<<<<< HEAD
-<<<<<<< HEAD
       themeObserver.disconnect();
-=======
->>>>>>> 24b6454d (this is for testing portfolio)
-=======
-      themeObserver.disconnect();
->>>>>>> 7fd6dc2b (This is my portfolio)
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);

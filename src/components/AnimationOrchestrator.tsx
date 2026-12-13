@@ -38,44 +38,9 @@ export function AnimationOrchestrator() {
             y: 14,
             duration: 0.78,
             ease: "power2.out",
-<<<<<<< HEAD
-            scrollTrigger: {
-              trigger: element,
-              start: "top 88%",
-              once: true,
-            },
-          },
-        );
-      });
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-      gsap.utils.toArray<HTMLElement>(".about-portrait-frame").forEach((element) => {
-        gsap.fromTo(
-          element,
-          { clipPath: "inset(100% 0 0 0)" },
-          {
-            clipPath: "inset(0% 0 0 0)",
-            duration: 1.35,
-            delay: 0.12,
-            ease: "power3.inOut",
-            scrollTrigger: {
-              trigger: element,
-              start: "top 88%",
-              once: true,
-            },
-          },
-        );
-        });
->>>>>>> 24b6454d (this is for testing portfolio)
-=======
->>>>>>> 7fd6dc2b (This is my portfolio)
-=======
             scrollTrigger: { trigger: element, start: "top 92%", once: true },
           });
         });
->>>>>>> a4238c80 (updating SEO performance)
     }, document.body);
 
     const desktop = window.matchMedia("(min-width: 768px)");
